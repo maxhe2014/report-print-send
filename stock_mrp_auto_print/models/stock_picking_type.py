@@ -118,6 +118,40 @@ class StockPickingType(models.Model):
         help="Default number of copies for custom ZPL production order labels. 0 = use default 1.",
     )
 
+    # --- Picking (stock.picking) document custom ZPL labels ---
+    delivery_slip_zpl2_label_id = fields.Many2one(
+        comodel_name="printing.label.zpl2",
+        string="Delivery Slip Custom ZPL Label",
+        domain="[('model_id.model', '=', 'stock.picking')]",
+        help=(
+            "Custom ZPL II label for the delivery slip document. When set, "
+            "the native PDF delivery slip report is replaced by direct ZPL "
+            "II printing to the configured printer at picking validation. "
+            "Used when no product-level delivery slip ZPL label is defined."
+        ),
+    )
+    delivery_slip_zpl2_copies = fields.Integer(
+        string="Delivery Slip ZPL Copies",
+        default=1,
+        help="Default number of copies for custom ZPL delivery slip labels. 0 = use default 1.",
+    )
+    return_slip_zpl2_label_id = fields.Many2one(
+        comodel_name="printing.label.zpl2",
+        string="Return Slip Custom ZPL Label",
+        domain="[('model_id.model', '=', 'stock.picking')]",
+        help=(
+            "Custom ZPL II label for the return slip document. When set, "
+            "the native PDF return slip report is replaced by direct ZPL "
+            "II printing to the configured printer at picking validation. "
+            "Used when no product-level return slip ZPL label is defined."
+        ),
+    )
+    return_slip_zpl2_copies = fields.Integer(
+        string="Return Slip ZPL Copies",
+        default=1,
+        help="Default number of copies for custom ZPL return slip labels. 0 = use default 1.",
+    )
+
     @api.constrains(
         "lot_zpl2_copies",
         "package_zpl2_copies",
@@ -125,6 +159,8 @@ class StockPickingType(models.Model):
         "generated_mrp_lot_zpl2_copies",
         "product_zpl2_copies",
         "production_order_zpl2_copies",
+        "delivery_slip_zpl2_copies",
+        "return_slip_zpl2_copies",
     )
     def _check_zpl2_copies(self):
         for record in self:
@@ -135,6 +171,8 @@ class StockPickingType(models.Model):
                 "generated_mrp_lot_zpl2_copies",
                 "product_zpl2_copies",
                 "production_order_zpl2_copies",
+                "delivery_slip_zpl2_copies",
+                "return_slip_zpl2_copies",
             ]:
                 value = record[field_name]
                 if value is not None and value is not False:

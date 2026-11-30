@@ -82,31 +82,100 @@ class ProductTemplate(models.Model):
     )
 
     # --- Picking (stock move / transfer) scenario, independent from MRP ---
-    picking_zpl_label_template_id = fields.Many2one(
+    # Product label
+    picking_product_zpl_label_id = fields.Many2one(
         comodel_name="printing.label.zpl2",
-        string="Picking ZPL Label Template",
+        string="Picking Product ZPL Label",
         domain="[('model_id.model', 'in', ['product.template', 'product.product', 'stock.move', 'stock.lot', 'stock.quant.package'])]",
         help=(
-            "ZPL label template for stock pickings (transfers). Used for "
-            "product labels and for lot/SN labels during automatic picking "
-            "printing. Takes priority over the operation type's default ZPL "
-            "label. Does NOT affect manufacturing order printing."
+            "ZPL label template for product labels during picking (transfer) "
+            "automatic printing. Takes priority over the operation type's "
+            "default product ZPL label. Does NOT affect manufacturing printing."
         ),
     )
-    picking_zpl_copies = fields.Integer(
-        string="Picking ZPL Label Copies",
+    picking_product_zpl_copies = fields.Integer(
+        string="Picking Product ZPL Copies",
         default=0,
         help=(
-            "Number of copies for picking (transfer) ZPL labels. "
+            "Number of copies for picking product ZPL labels. "
             "0 = use the operation type setting."
         ),
     )
-    picking_zpl_no_print = fields.Boolean(
-        string="No Print Picking ZPL Label",
+    picking_product_zpl_no_print = fields.Boolean(
+        string="No Print Picking Product Label",
         help=(
-            "When checked, product and lot/SN ZPL labels for this product "
-            "are skipped during automatic picking printing (transfer "
-            "scenario only; manufacturing printing is not affected)."
+            "When checked, product labels for this product are skipped "
+            "during automatic picking printing (transfer scenario only; "
+            "manufacturing printing is not affected)."
+        ),
+    )
+    # Lot/SN label
+    picking_lot_zpl_label_id = fields.Many2one(
+        comodel_name="printing.label.zpl2",
+        string="Picking Lot/SN ZPL Label",
+        domain="[('model_id.model', '=', 'stock.lot')]",
+        help=(
+            "ZPL label template for lot/SN labels during picking (transfer) "
+            "automatic printing. Takes priority over the operation type's "
+            "default lot/SN ZPL label. Does NOT affect manufacturing printing."
+        ),
+    )
+    picking_lot_zpl_copies = fields.Integer(
+        string="Picking Lot/SN ZPL Copies",
+        default=0,
+        help=(
+            "Number of copies for picking lot/SN ZPL labels. "
+            "0 = use the operation type setting."
+        ),
+    )
+    picking_lot_zpl_no_print = fields.Boolean(
+        string="No Print Picking Lot/SN Label",
+        help=(
+            "When checked, lot/SN labels for this product are skipped "
+            "during automatic picking printing (transfer scenario only; "
+            "manufacturing printing is not affected)."
+        ),
+    )
+    # Delivery slip (replaces native PDF report with direct ZPL printing)
+    picking_delivery_slip_zpl_label_id = fields.Many2one(
+        comodel_name="printing.label.zpl2",
+        string="Picking Delivery Slip ZPL Label",
+        domain="[('model_id.model', '=', 'stock.picking')]",
+        help=(
+            "Custom ZPL II label for the delivery slip document when a "
+            "picking (transfer) is done. If set, it replaces the native PDF "
+            "delivery slip report with direct ZPL II printing. "
+            "If not set, the operation type's delivery slip ZPL template "
+            "applies."
+        ),
+    )
+    picking_delivery_slip_zpl_copies = fields.Integer(
+        string="Picking Delivery Slip ZPL Copies",
+        default=0,
+        help=(
+            "Number of copies for the delivery slip ZPL label. "
+            "0 = use the operation type setting."
+        ),
+    )
+    # Return slip (replaces native PDF report with direct ZPL printing)
+    picking_return_slip_zpl_label_id = fields.Many2one(
+        comodel_name="printing.label.zpl2",
+        string="Picking Return Slip ZPL Label",
+        domain="[('model_id.model', '=', 'stock.picking')]",
+        help=(
+            "Custom ZPL II label for the return slip document when a picking "
+            "(transfer) is done. If set, it replaces the native PDF return "
+            "slip report with direct ZPL II printing. "
+            "If not set, the operation type's return slip ZPL template "
+            "applies."
+        ),
+    )
+    picking_return_slip_zpl_copies = fields.Integer(
+        string="Picking Return Slip ZPL Copies",
+        default=0,
+        help=(
+            "Number of copies for the return slip ZPL label. "
+            "0 = use the operation type setting."
         ),
     )
 
@@ -115,7 +184,10 @@ class ProductTemplate(models.Model):
         "zpl_created_lot_copies",
         "zpl_done_lot_copies",
         "production_order_zpl2_copies",
-        "picking_zpl_copies",
+        "picking_product_zpl_copies",
+        "picking_lot_zpl_copies",
+        "picking_delivery_slip_zpl_copies",
+        "picking_return_slip_zpl_copies",
     )
     def _check_zpl_copies(self):
         for record in self:
@@ -124,7 +196,10 @@ class ProductTemplate(models.Model):
                 "zpl_created_lot_copies",
                 "zpl_done_lot_copies",
                 "production_order_zpl2_copies",
-                "picking_zpl_copies",
+                "picking_product_zpl_copies",
+                "picking_lot_zpl_copies",
+                "picking_delivery_slip_zpl_copies",
+                "picking_return_slip_zpl_copies",
             ]:
                 value = record[field_name]
                 if value is not None and value is not False:
