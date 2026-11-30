@@ -81,11 +81,41 @@ class ProductTemplate(models.Model):
         help="Number of copies for the production order ZPL label. 0 = use the operation type setting.",
     )
 
+    # --- Picking (stock move / transfer) scenario, independent from MRP ---
+    picking_zpl_label_template_id = fields.Many2one(
+        comodel_name="printing.label.zpl2",
+        string="Picking ZPL Label Template",
+        domain="[('model_id.model', 'in', ['product.template', 'product.product', 'stock.move', 'stock.lot', 'stock.quant.package'])]",
+        help=(
+            "ZPL label template for stock pickings (transfers). Used for "
+            "product labels and for lot/SN labels during automatic picking "
+            "printing. Takes priority over the operation type's default ZPL "
+            "label. Does NOT affect manufacturing order printing."
+        ),
+    )
+    picking_zpl_copies = fields.Integer(
+        string="Picking ZPL Label Copies",
+        default=0,
+        help=(
+            "Number of copies for picking (transfer) ZPL labels. "
+            "0 = use the operation type setting."
+        ),
+    )
+    picking_zpl_no_print = fields.Boolean(
+        string="No Print Picking ZPL Label",
+        help=(
+            "When checked, product and lot/SN ZPL labels for this product "
+            "are skipped during automatic picking printing (transfer "
+            "scenario only; manufacturing printing is not affected)."
+        ),
+    )
+
     @api.constrains(
         "zpl_copies_per_label",
         "zpl_created_lot_copies",
         "zpl_done_lot_copies",
         "production_order_zpl2_copies",
+        "picking_zpl_copies",
     )
     def _check_zpl_copies(self):
         for record in self:
@@ -94,6 +124,7 @@ class ProductTemplate(models.Model):
                 "zpl_created_lot_copies",
                 "zpl_done_lot_copies",
                 "production_order_zpl2_copies",
+                "picking_zpl_copies",
             ]:
                 value = record[field_name]
                 if value is not None and value is not False:

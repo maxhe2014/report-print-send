@@ -95,29 +95,29 @@ class StockPicking(models.Model):
         """Resolve the ZPL label template and copies for a given lot.
 
         Template priority:
-            1. product.zpl_label_template_id
+            1. product.picking_zpl_label_template_id
             2. picking_type.lot_zpl2_label_id
             3. picking_type.product_zpl2_label_id
             4. False (use standard QWeb flow)
 
         Copies priority:
-            1. product.zpl_copies_per_label (if > 0)
+            1. product.picking_zpl_copies (if > 0)
             2. picking_type.lot_zpl2_copies (if > 0)
             3. picking_type.product_zpl2_copies (if > 0)
             4. 1
         """
         product = lot.product_id.product_tmpl_id
-        # Skip products marked as "no print"
-        if product.zpl_no_print:
+        # Skip products marked as "no print" (picking scenario)
+        if product.picking_zpl_no_print:
             return False, 0
         label = (
-            product.zpl_label_template_id
+            product.picking_zpl_label_template_id
             or picking_type.lot_zpl2_label_id
             or picking_type.product_zpl2_label_id
         )
         copies = 1
-        if product.zpl_copies_per_label and product.zpl_copies_per_label > 0:
-            copies = product.zpl_copies_per_label
+        if product.picking_zpl_copies and product.picking_zpl_copies > 0:
+            copies = product.picking_zpl_copies
         elif picking_type.lot_zpl2_copies and picking_type.lot_zpl2_copies > 0:
             copies = picking_type.lot_zpl2_copies
         elif picking_type.product_zpl2_copies and picking_type.product_zpl2_copies > 0:
@@ -128,29 +128,29 @@ class StockPicking(models.Model):
         """Resolve the ZPL label template and copies for a stock move's product.
 
         Template priority:
-            1. product.zpl_label_template_id
+            1. product.picking_zpl_label_template_id
             2. picking_type.product_zpl2_label_id
 
         Copies priority:
-            1. product.zpl_copies_per_label
+            1. product.picking_zpl_copies
             2. picking_type.product_zpl2_copies
             3. 1
 
         Returns (label, copies). label is False if no ZPL label configured.
         """
         product = move.product_id.product_tmpl_id
-        # Skip products marked as "no print product label"
-        if product.product_zpl_no_print:
+        # Skip products marked as "no print product label" (picking scenario)
+        if product.picking_zpl_no_print:
             return False, 0
 
         pt = move.picking_id.picking_type_id
-        label = product.zpl_label_template_id or pt.product_zpl2_label_id
+        label = product.picking_zpl_label_template_id or pt.product_zpl2_label_id
         if not label:
             return False, 0
 
         copies = 1
-        if product.zpl_copies_per_label and product.zpl_copies_per_label > 0:
-            copies = product.zpl_copies_per_label
+        if product.picking_zpl_copies and product.picking_zpl_copies > 0:
+            copies = product.picking_zpl_copies
         elif pt.product_zpl2_copies and pt.product_zpl2_copies > 0:
             copies = pt.product_zpl2_copies
         return label, copies
@@ -232,14 +232,14 @@ class StockPicking(models.Model):
                     )
                     clean_action(action, self.env)
                     report_actions.append(action)
-        # Product-level override: a product with both a ZPL template and
-        # copies > 0 is always printed, even when the operation type's
+        # Product-level override: a product with both a picking ZPL template
+        # and copies > 0 is always printed, even when the operation type's
         # auto-print switch is off (unless marked "no print", which is
         # handled inside _resolve_product_zpl_label).
         pickings_print_product_label = self.filtered(
             lambda p: p.picking_type_id.auto_print_product_labels
             or any(
-                t.zpl_label_template_id and t.zpl_copies_per_label > 0
+                t.picking_zpl_label_template_id and t.picking_zpl_copies > 0
                 for t in p.move_ids.product_id.product_tmpl_id
             )
         )
@@ -302,7 +302,7 @@ class StockPicking(models.Model):
                 lambda p: (
                     p.picking_type_id.auto_print_lot_labels
                     or any(
-                        t.zpl_label_template_id and t.zpl_copies_per_label > 0
+                        t.picking_zpl_label_template_id and t.picking_zpl_copies > 0
                         for t in p.move_line_ids.lot_id.product_id.product_tmpl_id
                     )
                 )
@@ -312,7 +312,7 @@ class StockPicking(models.Model):
             custom_pickings = pickings_print_lot_label.filtered(
                 lambda p: p.picking_type_id.lot_zpl2_label_id
                 or any(
-                    ml.lot_id.product_id.product_tmpl_id.zpl_label_template_id
+                    ml.lot_id.product_id.product_tmpl_id.picking_zpl_label_template_id
                     for ml in p.move_line_ids
                     if ml.lot_id
                 )
@@ -358,9 +358,9 @@ class StockPicking(models.Model):
                 "lot_label_format"
             ):
                 pickings = pickings_by_print_formats.get(print_format)
-                # Filter out move lines whose product is marked as "no print"
+                # Filter out move lines whose product is marked as picking "no print"
                 move_lines = pickings.move_line_ids.filtered(
-                    lambda ml: not ml.product_id.product_tmpl_id.zpl_no_print
+                    lambda ml: not ml.product_id.product_tmpl_id.picking_zpl_no_print
                 )
                 if not move_lines:
                     continue
