@@ -11,13 +11,18 @@ class ResUsers(models.Model):
         comodel_name="printing.printer", string="Default Label Printer"
     )
 
-    # 兼容 Odoo 17 的字段权限处理
-    def _get_readable_fields(self):
-        fields = super()._get_readable_fields()
-        fields.append("default_label_printer_id")
-        return fields
+    @property
+    def SELF_READABLE_FIELDS(self):
+        """Allow users to read their own default label printer.
 
-    def _get_writeable_fields(self):
-        fields = super()._get_writeable_fields()
-        fields.append("default_label_printer_id")
-        return fields
+        res.users decides whether a user may read their own record by checking
+        SELF_READABLE_FIELDS; any missing field makes the whole read fail the
+        "self sudo" fast path and triggers field-level groups checks on the
+        rest of the record (e.g. hr private fields).
+        """
+        return super().SELF_READABLE_FIELDS + ["default_label_printer_id"]
+
+    @property
+    def SELF_WRITEABLE_FIELDS(self):
+        """Allow users to change their own default label printer."""
+        return super().SELF_WRITEABLE_FIELDS + ["default_label_printer_id"]
