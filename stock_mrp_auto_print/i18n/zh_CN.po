@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 17.0+e-20260523\n"
+"Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 06:41+0000\n"
-"PO-Revision-Date: 2026-11-25 06:41+0000\n"
+"POT-Creation-Date: 2026-12-01 03:44+0000\n"
+"PO-Revision-Date: 2026-12-01 03:44+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -16,457 +16,422 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#. module: stock_mrp_auto_print
-#. odoo-python
-#: code:addons/stock_mrp_auto_print/models/stock_picking_type.py:0
-#, python-format
 msgid "%(field)s must be between 0 and 10 (0 = use default)."
 msgstr "%(field)s 必须在 0 到 10 之间（0 表示使用默认值）。"
 
-#. module: stock_mrp_auto_print
-#. odoo-python
-#: code:addons/stock_mrp_auto_print/models/product_template.py:0
-#, python-format
 msgid "%(field)s must be between 0 and 6 (0 = use operation type setting)."
 msgstr "%(field)s 必须在 0 到 6 之间（0 表示使用作业类型设置）。"
 
-#. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_inherit_mrp_zpl2
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_zpl2
 msgid "Copies:"
 msgstr "份数："
 
-#. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Created Copies"
-msgstr "新建份数"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__zpl_created_lot_copies
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__zpl_created_lot_copies
 msgid "Created Lot Label Copies"
 msgstr "新建批次标签份数"
 
-#. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Created Lot/SN ZPL Label"
-msgstr "新建批次／序列号 ZPL 标签"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__zpl_created_lot_label_id
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__zpl_created_lot_label_id
 msgid "Created Lot/SN ZPL Label Template"
-msgstr "新建批次／序列号 ZPL 标签模板"
+msgstr "新建批次/SN ZPL 标签模板"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__done_mrp_lot_zpl2_label_id
-msgid ""
-"Custom ZPL II label for lot/SN printing when a manufacturing order is done. "
-"Used when the product does not define its own ZPL label template. When a "
-"custom ZPL label is selected, the official IoT printing method is replaced "
-"by direct ZPL II printing to the configured printer."
+msgid "Custom ZPL II label for lot/SN printing when a manufacturing order is done. Used when the product does not define its own ZPL label template. When a custom ZPL label is selected, the official IoT printing method is replaced by direct ZPL II printing to the configured printer."
+msgstr "生产订单完成时打印批次/SN 的自定义 ZPL II 标签。当产品未定义自己的 ZPL 标签模板时使用。选择自定义 ZPL 标签后，官方 IoT 打印方式将替换为直接向配置的打印机发送 ZPL II 打印。"
+
+msgid "Custom ZPL II label for lot/SN printing when a new lot/SN is generated. When a custom ZPL label is selected, the official IoT printing method is replaced by direct ZPL II printing to the configured printer."
+msgstr "新建批次/SN 时打印的自定义 ZPL II 标签。选择自定义 ZPL 标签后，官方 IoT 打印方式将替换为直接向配置的打印机发送 ZPL II 打印。"
+
+msgid "Custom ZPL II label for the delivery slip document when a picking (transfer) is done. If set, it replaces the native PDF delivery slip report with direct ZPL II printing. If not set, the operation type's delivery slip ZPL template applies."
+msgstr "调拨完成时交货条文档的自定义 ZPL II 标签。设置后将用直接 ZPL II 打印替换原生 PDF 交货条报表。未设置时使用作业类型的交货条 ZPL 模板。"
+
+msgid "Custom ZPL II label for the delivery slip document. Used when delivery_slip_label_to_print is set to ZPL. When set, the native PDF delivery slip report is replaced by direct ZPL II printing to the configured printer at picking validation. Used when no product-level delivery slip ZPL label is defined."
+msgstr "交货条文档的自定义 ZPL II 标签。当交货条打印格式设为 ZPL 时使用。设置后，调拨验证时将用直接 ZPL II 打印替换原生 PDF 交货条报表。当产品级交货条 ZPL 标签未定义时使用。"
+
+msgid "Custom ZPL II label for the production order document when a manufacturing order is done. If not set, the operation type's production order ZPL template applies. Takes priority over the native PDF production order report."
+msgstr "生产订单完成时生产订单文档的自定义 ZPL II 标签。未设置时使用作业类型的生产订单 ZPL 模板。优先级高于原生 PDF 生产订单报表。"
+
+msgid "Custom ZPL II label for the production order document. Used when production_order_label_to_print is set to ZPL. If not set, the operation type does not auto-print ZPL for production orders; use PDF instead."
+msgstr "生产订单文档的自定义 ZPL II 标签。当生产订单打印格式设为 ZPL 时使用。未设置时作业类型不会自动打印 ZPL 生产订单；请改用 PDF。"
+
+msgid "Custom ZPL II label for the return slip document when a picking (transfer) is done. If set, it replaces the native PDF return slip report with direct ZPL II printing. If not set, the operation type's return slip ZPL template applies."
+msgstr "调拨完成时回执单文档的自定义 ZPL II 标签。设置后将用直接 ZPL II 打印替换原生 PDF 回执单报表。未设置时使用作业类型的回执单 ZPL 模板。"
+
+msgid "Custom ZPL II label for the return slip document. Used when return_slip_label_to_print is set to ZPL. When set, the native PDF return slip report is replaced by direct ZPL II printing to the configured printer at picking validation. Used when no product-level return slip ZPL label is defined."
+msgstr "回执单文档的自定义 ZPL II 标签。当回执单打印格式设为 ZPL 时使用。设置后，调拨验证时将用直接 ZPL II 打印替换原生 PDF 回执单报表。当产品级回执单 ZPL 标签未定义时使用。"
+
+msgid "Default ZPL II label for lot/SN printing. Used when the product does not define its own ZPL label template. When a custom ZPL label is selected, the official IoT printing method is replaced by direct ZPL II printing to the configured printer."
+msgstr "批次/SN 打印的默认 ZPL II 标签。当产品未定义自己的 ZPL 标签模板时使用。选择自定义 ZPL 标签后，官方 IoT 打印方式将替换为直接向配置的打印机发送 ZPL II 打印。"
+
+msgid "Default ZPL II label for package printing. When a custom ZPL label is selected, the official IoT printing method is replaced by direct ZPL II printing to the configured printer."
+msgstr "包裹打印的默认 ZPL II 标签。选择自定义 ZPL 标签后，官方 IoT 打印方式将替换为直接向配置的打印机发送 ZPL II 打印。"
+
+msgid "Default ZPL II label for product printing. Used as a fallback when neither the product nor the scenario-specific (lot/done/generated) ZPL label is configured."
+msgstr "产品打印的默认 ZPL II 标签。当产品和场景专用（批次/完成/新建）ZPL 标签均未配置时作为回退使用。"
+
+msgid "Default delivery slip report"
+msgstr "默认交货条报表"
+
+msgid "Default label printer '%(printer)s' is not available (status: %(status)s).\nPlease check the printer connection or change the default printer."
 msgstr ""
-"生产单完成时用于批次／序列号打印的自定义 ZPL II 标签。当产品未定义自己的 ZPL 标签模板时使用。选择自定义 ZPL 标签后，官方 IoT "
-"打印方式将被替换为直接向已配置打印机发送 ZPL II 打印。"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__generated_mrp_lot_zpl2_label_id
-msgid ""
-"Custom ZPL II label for lot/SN printing when a new lot/SN is generated. When"
-" a custom ZPL label is selected, the official IoT printing method is "
-"replaced by direct ZPL II printing to the configured printer."
+msgid "Default label printer is not configured.\nPlease set it in Preferences → Default Label Printer before continuing."
 msgstr ""
-"新生成批次／序列号时用于批次／序列号打印的自定义 ZPL II 标签。选择自定义 ZPL 标签后，官方 IoT 打印方式将被替换为直接向已配置打印机发送"
-" ZPL II 打印。"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__lot_zpl2_label_id
-msgid ""
-"Default ZPL II label for lot/SN printing. Used when the product does not "
-"define its own ZPL label template. When a custom ZPL label is selected, the "
-"official IoT printing method is replaced by direct ZPL II printing to the "
-"configured printer."
-msgstr ""
-"用于批次／序列号打印的默认 ZPL II 标签。当产品未定义自己的 ZPL 标签模板时使用。选择自定义 ZPL 标签后，官方 IoT "
-"打印方式将被替换为直接向已配置打印机发送 ZPL II 打印。"
+msgid "Default number of copies for custom ZPL delivery slip labels. 0 = use default 1."
+msgstr "自定义 ZPL 交货条标签的默认份数。0 = 使用默认值 1。"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__package_zpl2_label_id
-msgid ""
-"Default ZPL II label for package printing. When a custom ZPL label is "
-"selected, the official IoT printing method is replaced by direct ZPL II "
-"printing to the configured printer."
-msgstr ""
-"用于包装打印的默认 ZPL II 标签。选择自定义 ZPL 标签后，官方 IoT 打印方式将被替换为直接向已配置打印机发送 ZPL II 打印。"
+msgid "Default number of copies for custom ZPL production order labels. 0 = use default 1."
+msgstr "自定义 ZPL 生产订单标签的默认份数。0 = 使用默认值 1。"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__product_zpl2_label_id
-msgid ""
-"Default ZPL II label for product printing. Used as a fallback when neither "
-"the product nor the scenario-specific (lot/done/generated) ZPL label is "
-"configured."
-msgstr "用于产品打印的默认 ZPL II 标签。当产品与场景专用（批次／已完成／新建）ZPL 标签均未配置时作为回退使用。"
+msgid "Default number of copies for custom ZPL return slip labels. 0 = use default 1."
+msgstr "自定义 ZPL 回执单标签的默认份数。0 = 使用默认值 1。"
 
-#. module: stock_mrp_auto_print
-#. odoo-python
-#: code:addons/stock_mrp_auto_print/models/mrp_production.py:0
-#: code:addons/stock_mrp_auto_print/models/stock_picking.py:0
-#, python-format
-msgid ""
-"Default label printer '%(printer)s' is not available (status: %(status)s).\n"
-"Please check the printer connection or change the default printer."
-msgstr ""
-"默认标签打印机“%(printer)s”不可用（状态：%(status)s）。\n"
-"请检查打印机连接或更换默认打印机。"
-
-#. module: stock_mrp_auto_print
-#. odoo-python
-#: code:addons/stock_mrp_auto_print/models/mrp_production.py:0
-#: code:addons/stock_mrp_auto_print/models/stock_picking.py:0
-#, python-format
-msgid ""
-"Default label printer is not configured.\n"
-"Please set it in Preferences → Default Label Printer before continuing."
-msgstr ""
-"未配置默认标签打印机。\n"
-"请先在“首选项 → 默认标签打印机”中设置后再继续。"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__done_mrp_lot_zpl2_copies
 msgid "Default number of copies for done lot/SN labels."
-msgstr "已完成批次／序列号标签的默认份数。"
+msgstr "完成批次/SN 标签的默认份数。"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__generated_mrp_lot_zpl2_copies
 msgid "Default number of copies for generated lot/SN labels."
-msgstr "新建批次／序列号标签的默认份数。"
+msgstr "新建批次/SN 标签的默认份数。"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__lot_zpl2_copies
 msgid "Default number of copies for lot/SN labels."
-msgstr "批次／序列号标签的默认份数。"
+msgstr "批次/SN 标签的默认份数。"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__package_zpl2_copies
 msgid "Default number of copies for package labels."
-msgstr "包装标签的默认份数。"
+msgstr "包裹标签的默认份数。"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__product_zpl2_copies
 msgid "Default number of copies for product labels. 0 = use default 1."
-msgstr "产品标签的默认份数。0 表示使用默认值 1。"
+msgstr "产品标签的默认份数。0 = 使用默认值 1。"
 
-#. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Done Copies"
-msgstr "已完成份数"
+msgid "Default production order report"
+msgstr "默认生产订单报表"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__done_mrp_lot_zpl2_label_id
+msgid "Default return slip report"
+msgstr "默认回执单报表"
+
+msgid "Delivery Slip Custom ZPL Label"
+msgstr "交货条自定义 ZPL 标签"
+
+msgid "Delivery Slip PDF Report"
+msgstr "交货条 PDF 报表"
+
+msgid "Delivery Slip Print Format"
+msgstr "交货条打印格式"
+
+msgid "Delivery Slip ZPL Copies"
+msgstr "交货条 ZPL 份数"
+
 msgid "Done Lot Custom ZPL Label"
-msgstr "已完成批次自定义 ZPL 标签"
+msgstr "完成批次自定义 ZPL 标签"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__zpl_done_lot_copies
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__zpl_done_lot_copies
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__done_mrp_lot_zpl2_copies
 msgid "Done Lot Label Copies"
-msgstr "已完成批次标签份数"
+msgstr "完成批次标签份数"
 
-#. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Done Lot/SN ZPL Label"
-msgstr "已完成批次／序列号 ZPL 标签"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__zpl_done_lot_label_id
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__zpl_done_lot_label_id
 msgid "Done Lot/SN ZPL Label Template"
-msgstr "已完成批次／序列号 ZPL 标签模板"
+msgstr "完成批次/SN ZPL 标签模板"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__zpl_label_template_id
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__zpl_label_template_id
-msgid ""
-"General ZPL label template for this product. Used for product labels and for"
-" lot/SN labels in stock pickings. Takes priority over the operation type's "
-"default ZPL label during automatic printing."
-msgstr "该产品的通用 ZPL 标签模板。用于产品标签和库存调拨中的批次／序列号标签。自动打印时优先于作业类型的默认 ZPL 标签。"
+msgid "Format used when auto-printing the delivery slip document at picking validation. PDF uses the configured PDF report below; ZPL uses the custom ZPL II label configured below."
+msgstr "调拨验证时自动打印交货条文档的格式。PDF 使用下方配置的 PDF 报表；ZPL 使用下方配置的自定义 ZPL II 标签。"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__generated_mrp_lot_zpl2_label_id
+msgid "Format used when auto-printing the production order document after a MO is done. PDF uses the configured PDF report below; ZPL uses the custom ZPL II label configured below."
+msgstr "生产订单完成后自动打印生产订单文档的格式。PDF 使用下方配置的 PDF 报表；ZPL 使用下方配置的自定义 ZPL II 标签。"
+
+msgid "Format used when auto-printing the return slip document at picking validation. PDF uses the configured PDF report below; ZPL uses the custom ZPL II label configured below."
+msgstr "调拨验证时自动打印回执单文档的格式。PDF 使用下方配置的 PDF 报表；ZPL 使用下方配置的自定义 ZPL II 标签。"
+
+msgid "General ZPL label template for this product. Used for product labels and for lot/SN labels in stock pickings. Takes priority over the operation type's default ZPL label during automatic printing."
+msgstr "此产品的通用 ZPL 标签模板。用于产品标签和库存调拨中的批次/SN 标签。自动打印时优先级高于作业类型的默认 ZPL 标签。"
+
 msgid "Generated Lot Custom ZPL Label"
 msgstr "新建批次自定义 ZPL 标签"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__generated_mrp_lot_zpl2_copies
 msgid "Generated Lot Label Copies"
 msgstr "新建批次标签份数"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__lot_zpl2_copies
 msgid "Lot Label Copies"
 msgstr "批次标签份数"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__lot_zpl2_label_id
 msgid "Lot/SN Custom ZPL Label"
-msgstr "批次／序列号自定义 ZPL 标签"
+msgstr "批次/SN 自定义 ZPL 标签"
 
-#. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Lot/SN Labels"
-msgstr "批次／序列号标签"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__zpl_no_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__zpl_no_print
-msgid "No Print ZPL Label"
-msgstr "不打印 ZPL 标签"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__zpl_created_lot_copies
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__zpl_created_lot_copies
-msgid ""
-"Number of copies for created lot/SN labels. 0 = use the product/operation "
-"type setting."
-msgstr "新建批次／序列号标签的份数。0 表示使用产品或作业类型设置。"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__zpl_done_lot_copies
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__zpl_done_lot_copies
-msgid ""
-"Number of copies for done lot/SN labels. 0 = use the product/operation type "
-"setting."
-msgstr "已完成批次／序列号标签的份数。0 表示使用产品或作业类型设置。"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__zpl_copies_per_label
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__zpl_copies_per_label
-msgid ""
-"Number of copies for the product ZPL label. 0 = use the operation type "
-"setting."
-msgstr "产品 ZPL 标签的份数。0 表示使用作业类型设置。"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__package_zpl2_label_id
-msgid "Package Custom ZPL Label"
-msgstr "包装自定义 ZPL 标签"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__package_zpl2_copies
-msgid "Package Label Copies"
-msgstr "包装标签份数"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model,name:stock_mrp_auto_print.model_stock_picking_type
-msgid "Picking Type"
-msgstr "作业类型"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model,name:stock_mrp_auto_print.model_product_template
-msgid "Product"
-msgstr "产品"
-
-#. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Product Copies"
-msgstr "产品份数"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__product_zpl2_label_id
-msgid "Product Custom ZPL Label"
-msgstr "产品自定义 ZPL 标签"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__product_zpl2_copies
-msgid "Product Label Copies"
-msgstr "产品标签份数"
-
-#. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Product Labels"
-msgstr "产品标签"
-
-#. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Product ZPL Label"
-msgstr "产品 ZPL 标签"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__zpl_copies_per_label
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__zpl_copies_per_label
-msgid "Product ZPL Label Copies"
-msgstr "产品 ZPL 标签份数"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__zpl_label_template_id
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__zpl_label_template_id
-msgid "Product ZPL Label Template"
-msgstr "产品 ZPL 标签模板"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model,name:stock_mrp_auto_print.model_mrp_production
-msgid "Production Order"
-msgstr "生产订单"
-
-#. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Stock/MRP Labels"
-msgstr "库存／生产标签"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__zpl_no_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__zpl_no_print
-msgid ""
-"When checked, lot/SN labels for this product are skipped during automatic "
-"printing (both ZPL and standard flows)."
-msgstr "勾选后，自动打印时会跳过该产品的批次／序列号标签（ZPL 与标准流程均跳过）。"
-
-#. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_inherit_mrp_zpl2
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_zpl2
-msgid "ZPL Label Template:"
-msgstr "ZPL 标签模板："
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__zpl_created_lot_label_id
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__zpl_created_lot_label_id
-msgid ""
-"ZPL label template used when a lot/SN is created (generated). If not set, "
-"the operation type's created lot/SN template applies."
-msgstr "生成（新建）批次／序列号时使用的 ZPL 标签模板。未设置时使用作业类型的“新建批次／序列号”模板。"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__zpl_done_lot_label_id
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__zpl_done_lot_label_id
-msgid ""
-"ZPL label template used when a manufacturing order is done. If not set, the "
-"operation type's done lot/SN template applies."
-msgstr "生产单完成时使用的 ZPL 标签模板。未设置时使用作业类型的“已完成批次／序列号”模板。"
-
-#. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Copies"
-msgstr "份数"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_mrp_production__current_company
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__current_company
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking__current_company
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__current_company
-msgid "Current Company"
-msgstr "当前公司"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__production_order_zpl2_label_id
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__production_order_zpl2_label_id
-msgid ""
-"Custom ZPL II label for the production order document when a manufacturing "
-"order is done. If not set, the operation type's production order ZPL "
-"template applies. Takes priority over the native PDF production order "
-"report."
-msgstr "生产订单完成时用于生产订单单据的自定义 ZPL II 标签。未设置时使用作业类型的生产订单 ZPL 模板。优先于原生 PDF 生产订单报表。"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__production_order_zpl2_label_id
-msgid ""
-"Custom ZPL II label for the production order document. Used when "
-"production_order_label_to_print is set to ZPL. If not set, the operation "
-"type does not auto-print ZPL for production orders; use PDF instead."
-msgstr "用于生产订单单据的自定义 ZPL II 标签。当“生产订单打印格式”设置为 ZPL 时使用。未设置时，作业类型不会自动打印生产订单 ZPL 标签，请改用 PDF。"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__production_order_zpl2_copies
-msgid ""
-"Default number of copies for custom ZPL production order labels. 0 = use "
-"default 1."
-msgstr "自定义 ZPL 生产订单标签的默认份数。0 表示使用默认值 1。"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__production_order_label_to_print
-msgid ""
-"Format used when auto-printing the production order document after a MO is "
-"done. PDF uses the native Odoo report; ZPL uses the custom ZPL II label "
-"configured below."
-msgstr "生产订单完成后自动打印生产订单单据时使用的格式。PDF 使用 Odoo 原生报表；ZPL 使用下方配置的自定义 ZPL II 标签。"
-
-#. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_inherit_mrp_zpl2
 msgid "Lot/SN Label"
-msgstr "批次／序列号标签"
+msgstr "批次/SN 标签"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__production_order_zpl2_copies
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__production_order_zpl2_copies
-msgid ""
-"Number of copies for the production order ZPL label. 0 = use the operation "
-"type setting."
-msgstr "生产订单 ZPL 标签的份数。0 表示使用作业类型设置。"
+msgid "Lot/SN Labels"
+msgstr "批次/SN 标签"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields.selection,name:stock_mrp_auto_print.selection__stock_picking_type__production_order_label_to_print__pdf
-msgid "PDF"
-msgstr "PDF"
+msgid "No Print Picking Delivery Slip"
+msgstr "不打印拣货交货条"
 
-#. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_inherit_mrp_zpl2
-msgid "Print labels as:"
-msgstr "打印标签格式："
+msgid "No Print Picking Lot/SN Label"
+msgstr "不打印拣货批次/SN 标签"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__production_order_zpl2_label_id
-msgid "Production Order Custom ZPL Label"
-msgstr "生产订单自定义 ZPL 标签"
+msgid "No Print Picking Product Label"
+msgstr "不打印拣货产品标签"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__production_order_label_to_print
-msgid "Production Order Print Format"
-msgstr "生产订单打印格式"
+msgid "No Print Picking Return Slip"
+msgstr "不打印拣货回执单"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__production_order_zpl2_copies
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__production_order_zpl2_copies
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__production_order_zpl2_copies
-msgid "Production Order ZPL Copies"
-msgstr "生产订单 ZPL 标签份数"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__production_order_zpl2_label_id
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__production_order_zpl2_label_id
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Production Order ZPL Label"
-msgstr "生产订单 ZPL 标签"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model,name:stock_mrp_auto_print.model_stock_picking
-msgid "Total Demand And Done Quantity Count"
-msgstr "需求总量与已完成数量"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields.selection,name:stock_mrp_auto_print.selection__stock_picking_type__production_order_label_to_print__zpl
-msgid "ZPL"
-msgstr "ZPL"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__product_zpl_no_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__product_zpl_no_print
 msgid "No Print Product Label"
 msgstr "不打印产品标签"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__product_zpl_no_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__product_zpl_no_print
-msgid "When checked, product labels for this product are skipped during automatic printing (both ZPL and standard PDF flows)."
-msgstr "勾选后，自动打印时跳过该产品的产品标签（包括 ZPL 和标准 PDF 流程）。"
-
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__production_order_zpl_no_print
-#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__production_order_zpl_no_print
 msgid "No Print Production Order Label"
 msgstr "不打印生产订单标签"
 
-#. module: stock_mrp_auto_print
-#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__production_order_zpl_no_print
+msgid "No Print ZPL Label"
+msgstr "不打印 ZPL 标签"
+
+msgid "Number of copies for created lot/SN labels. 0 = use the product/operation type setting."
+msgstr "新建批次/SN 标签的份数。0 = 使用产品/作业类型设置。"
+
+msgid "Number of copies for done lot/SN labels. 0 = use the product/operation type setting."
+msgstr "完成批次/SN 标签的份数。0 = 使用产品/作业类型设置。"
+
+msgid "Number of copies for picking lot/SN ZPL labels. 0 = use the operation type setting."
+msgstr "拣货批次/SN ZPL 标签的份数。0 = 使用作业类型设置。"
+
+msgid "Number of copies for picking product ZPL labels. 0 = use the operation type setting."
+msgstr "拣货产品 ZPL 标签的份数。0 = 使用作业类型设置。"
+
+msgid "Number of copies for the delivery slip ZPL label. 0 = use the operation type setting."
+msgstr "交货条 ZPL 标签的份数。0 = 使用作业类型设置。"
+
+msgid "Number of copies for the product ZPL label. 0 = use the operation type setting."
+msgstr "产品 ZPL 标签的份数。0 = 使用作业类型设置。"
+
+msgid "Number of copies for the production order ZPL label. 0 = use the operation type setting."
+msgstr "生产订单 ZPL 标签的份数。0 = 使用作业类型设置。"
+
+msgid "Number of copies for the return slip ZPL label. 0 = use the operation type setting."
+msgstr "回执单 ZPL 标签的份数。0 = 使用作业类型设置。"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "PDF Report:"
+msgstr "PDF 报表："
+
+msgid "PDF report to auto-print when delivery_slip_label_to_print is set to PDF. Leave empty to use the native delivery slip report (stock.action_report_delivery)."
+msgstr "当交货条打印格式设为 PDF 时自动打印的 PDF 报表。留空则使用原生交货条报表（stock.action_report_delivery）。"
+
+msgid "PDF report to auto-print when production_order_label_to_print is set to PDF. Leave empty to use the native production order report (mrp.action_report_production_order)."
+msgstr "当生产订单打印格式设为 PDF 时自动打印的 PDF 报表。留空则使用原生生产订单报表（mrp.action_report_production_order）。"
+
+msgid "PDF report to auto-print when return_slip_label_to_print is set to PDF. Leave empty to use the native return slip report (stock.return_label_report)."
+msgstr "当回执单打印格式设为 PDF 时自动打印的 PDF 报表。留空则使用原生回执单报表（stock.return_label_report）。"
+
+msgid "Package Custom ZPL Label"
+msgstr "包裹自定义 ZPL 标签"
+
+msgid "Package Label Copies"
+msgstr "包裹标签份数"
+
+msgid "Picking Delivery Slip ZPL Copies"
+msgstr "拣货交货条 ZPL 份数"
+
+msgid "Picking Delivery Slip ZPL Label"
+msgstr "拣货交货条 ZPL 标签"
+
+msgid "Picking Lot/SN ZPL Copies"
+msgstr "拣货批次/SN ZPL 份数"
+
+msgid "Picking Lot/SN ZPL Label"
+msgstr "拣货批次/SN ZPL 标签"
+
+msgid "Picking Product ZPL Copies"
+msgstr "拣货产品 ZPL 份数"
+
+msgid "Picking Product ZPL Label"
+msgstr "拣货产品 ZPL 标签"
+
+msgid "Picking Return Slip ZPL Copies"
+msgstr "拣货回执单 ZPL 份数"
+
+msgid "Picking Return Slip ZPL Label"
+msgstr "拣货回执单 ZPL 标签"
+
+msgid "Picking Type"
+msgstr "作业类型"
+
+msgid "Print as:"
+msgstr "打印格式："
+
+msgid "Print labels as:"
+msgstr "标签打印格式："
+
+msgid "Product"
+msgstr "产品"
+
+msgid "Product Custom ZPL Label"
+msgstr "产品自定义 ZPL 标签"
+
+msgid "Product Label Copies"
+msgstr "产品标签份数"
+
+msgid "Product Labels"
+msgstr "产品标签"
+
+msgid "Product ZPL Label Copies"
+msgstr "产品 ZPL 标签份数"
+
+msgid "Product ZPL Label Template"
+msgstr "产品 ZPL 标签模板"
+
+msgid "Production Order"
+msgstr "生产订单"
+
+msgid "Production Order Custom ZPL Label"
+msgstr "生产订单自定义 ZPL 标签"
+
+msgid "Production Order PDF Report"
+msgstr "生产订单 PDF 报表"
+
+msgid "Production Order Print Format"
+msgstr "生产订单打印格式"
+
+msgid "Production Order ZPL Copies"
+msgstr "生产订单 ZPL 份数"
+
+msgid "Production Order ZPL Label"
+msgstr "生产订单 ZPL 标签"
+
+msgid "Return Slip Custom ZPL Label"
+msgstr "回执单自定义 ZPL 标签"
+
+msgid "Return Slip PDF Report"
+msgstr "回执单 PDF 报表"
+
+msgid "Return Slip Print Format"
+msgstr "回执单打印格式"
+
+msgid "Return Slip ZPL Copies"
+msgstr "回执单 ZPL 份数"
+
+msgid "Stock/MRP 标签"
+msgstr ""
+
+msgid "Transfer"
+msgstr "调拨"
+
+msgid "When checked, lot/SN labels for this product are skipped during automatic picking printing (transfer scenario only; manufacturing printing is not affected)."
+msgstr "勾选后，自动拣货打印时跳过此产品的批次/SN 标签（仅调拨场景；不影响生产打印）。"
+
+msgid "When checked, lot/SN labels for this product are skipped during automatic printing (both ZPL and standard flows)."
+msgstr "勾选后，自动打印时跳过此产品的批次/SN 标签（ZPL 和标准流程均跳过）。"
+
+msgid "When checked, product labels for this product are skipped during automatic picking printing (transfer scenario only; manufacturing printing is not affected)."
+msgstr "勾选后，自动拣货打印时跳过此产品的产品标签（仅调拨场景；不影响生产打印）。"
+
+msgid "When checked, product labels for this product are skipped during automatic printing (both ZPL and standard PDF flows)."
+msgstr "勾选后，自动打印时跳过此产品的产品标签（ZPL 和标准 PDF 流程均跳过）。"
+
 msgid "When checked, production order ZPL labels for this product are skipped during automatic printing."
-msgstr "勾选后，自动打印时跳过该产品的生产订单 ZPL 标签。"
+msgstr "勾选后，自动打印时跳过此产品的生产订单 ZPL 标签。"
+
+msgid "When checked, the delivery slip for this product is skipped during automatic picking printing, even when the operation type has auto-print enabled."
+msgstr "勾选后，自动拣货打印时跳过此产品的交货条，即使作业类型已启用自动打印。"
+
+msgid "When checked, the return slip for this product is skipped during automatic picking printing, even when the operation type has auto-print enabled."
+msgstr "勾选后，自动拣货打印时跳过此产品的回执单，即使作业类型已启用自动打印。"
+
+msgid "ZPL"
+msgstr "ZPL"
+
+msgid "ZPL Label Template:"
+msgstr "ZPL 标签模板："
+
+msgid "ZPL label template for lot/SN labels during picking (transfer) automatic printing. Takes priority over the operation type's default lot/SN ZPL label. Does NOT affect manufacturing printing."
+msgstr "拣货（调拨）自动打印时批次/SN 标签的 ZPL 模板。优先级高于作业类型的默认批次/SN ZPL 标签。不影响生产打印。"
+
+msgid "ZPL label template for product labels during picking (transfer) automatic printing. Takes priority over the operation type's default product ZPL label. Does NOT affect manufacturing printing."
+msgstr "拣货（调拨）自动打印时产品标签的 ZPL 模板。优先级高于作业类型的默认产品 ZPL 标签。不影响生产打印。"
+
+msgid "ZPL label template used when a lot/SN is created (generated). If not set, the operation type's created lot/SN template applies."
+msgstr "新建批次/SN 时使用的 ZPL 标签模板。未设置时使用作业类型的新建批次/SN 模板。"
+
+msgid "ZPL label template used when a manufacturing order is done. If not set, the operation type's done lot/SN template applies."
+msgstr "生产订单完成时使用的 ZPL 标签模板。未设置时使用作业类型的完成批次/SN 模板。"
+
+msgid "不打印交货条"
+msgstr ""
+
+msgid "不打印产品标签"
+msgstr ""
+
+msgid "不打印回执单"
+msgstr ""
+
+msgid "不打印批次/SN 标签"
+msgstr ""
+
+msgid "不打印拣货产品标签"
+msgstr ""
+
+msgid "不打印拣货批次/SN 标签"
+msgstr ""
+
+msgid "不打印生产订单标签"
+msgstr ""
+
+msgid "交货条 (Delivery Slip)"
+msgstr ""
+
+msgid "交货条 ZPL 标签"
+msgstr ""
+
+msgid "交货条款数"
+msgstr ""
+
+msgid "产品 ZPL 标签"
+msgstr ""
+
+msgid "产品标签 (Product)"
+msgstr ""
+
+msgid "份数"
+msgstr ""
+
+msgid "回执单 (Return Slip)"
+msgstr ""
+
+msgid "回执单 ZPL 标签"
+msgstr ""
+
+msgid "回执单份数"
+msgstr ""
+
+msgid "完成份数"
+msgstr ""
+
+msgid "完成批次/SN ZPL 标签"
+msgstr ""
+
+msgid "库存标签 (Stock / Picking)"
+msgstr ""
+
+msgid "批次/SN 标签 (Lot/SN)"
+msgstr ""
+
+msgid "批次/序列号标签 (Lot/SN)"
+msgstr ""
+
+msgid "拣货产品 ZPL 标签"
+msgstr ""
+
+msgid "拣货产品份数"
+msgstr ""
+
+msgid "拣货批次/SN ZPL 标签"
+msgstr ""
+
+msgid "拣货批次/SN 份数"
+msgstr ""
+
+msgid "新建份数"
+msgstr ""
+
+msgid "新建批次/SN ZPL 标签"
+msgstr ""
+
+msgid "标签份数"
+msgstr ""
+
+msgid "生产订单 (Production Order)"
+msgstr ""
+
+msgid "生产订单 ZPL 标签"
+msgstr ""
