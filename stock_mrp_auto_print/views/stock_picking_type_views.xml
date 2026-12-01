@@ -108,6 +108,52 @@
                     invisible="not auto_print_package_label"
                 />
             </xpath>
+
+            <!-- Delivery Slip: add PDF/ZPL format selector + PDF report selector + ZPL template/copies -->
+            <xpath expr="//field[@name='auto_print_delivery_slip']" position="after">
+                <div class="o_row" invisible="not auto_print_delivery_slip">
+                    <label for="delivery_slip_label_to_print" string="Print as:" class="fw-bold"/>
+                    <field name="delivery_slip_label_to_print" nolabel="1"/>
+                </div>
+                <div class="o_row"
+                     invisible="not auto_print_delivery_slip or delivery_slip_label_to_print != 'pdf'">
+                    <label for="delivery_slip_pdf_report_id" string="PDF Report:" class="fw-bold"/>
+                    <field name="delivery_slip_pdf_report_id" nolabel="1"
+                           options="{'no_create': True, 'no_create_edit': True}"
+                           placeholder="Default delivery slip report"/>
+                </div>
+                <div class="o_row"
+                     invisible="not auto_print_delivery_slip or delivery_slip_label_to_print != 'zpl'">
+                    <label for="delivery_slip_zpl2_label_id" string="ZPL Label Template:" class="fw-bold"/>
+                    <field name="delivery_slip_zpl2_label_id" nolabel="1"
+                           options="{'no_create': True, 'no_create_edit': True}"/>
+                    <label for="delivery_slip_zpl2_copies" string="Copies:" class="fw-bold"/>
+                    <field name="delivery_slip_zpl2_copies" nolabel="1"/>
+                </div>
+            </xpath>
+
+            <!-- Return Slip: add PDF/ZPL format selector + PDF report selector + ZPL template/copies -->
+            <xpath expr="//field[@name='auto_print_return_slip']" position="after">
+                <div class="o_row" invisible="not auto_print_return_slip">
+                    <label for="return_slip_label_to_print" string="Print as:" class="fw-bold"/>
+                    <field name="return_slip_label_to_print" nolabel="1"/>
+                </div>
+                <div class="o_row"
+                     invisible="not auto_print_return_slip or return_slip_label_to_print != 'pdf'">
+                    <label for="return_slip_pdf_report_id" string="PDF Report:" class="fw-bold"/>
+                    <field name="return_slip_pdf_report_id" nolabel="1"
+                           options="{'no_create': True, 'no_create_edit': True}"
+                           placeholder="Default return slip report"/>
+                </div>
+                <div class="o_row"
+                     invisible="not auto_print_return_slip or return_slip_label_to_print != 'zpl'">
+                    <label for="return_slip_zpl2_label_id" string="ZPL Label Template:" class="fw-bold"/>
+                    <field name="return_slip_zpl2_label_id" nolabel="1"
+                           options="{'no_create': True, 'no_create_edit': True}"/>
+                    <label for="return_slip_zpl2_copies" string="Copies:" class="fw-bold"/>
+                    <field name="return_slip_zpl2_copies" nolabel="1"/>
+                </div>
+            </xpath>
             </data>
         </field>
     </record>

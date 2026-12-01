@@ -154,11 +154,15 @@ class StockPicking(models.Model):
         first move's product: a product-level label takes priority over the
         picking type's default.
 
-        Returns (label, copies). label is False if no ZPL label configured.
+        Returns (label, copies). label is False if no ZPL label configured
+        or the product is marked "no print delivery slip".
         """
         self.ensure_one()
         pt = self.picking_type_id
         product = self.move_ids[:1].product_id.product_tmpl_id if self.move_ids else False
+        # Skip when the product is marked "no print picking delivery slip"
+        if product and product.picking_delivery_slip_zpl_no_print:
+            return False, 0
         product_label = product and product.picking_delivery_slip_zpl_label_id
         product_copies = product and product.picking_delivery_slip_zpl_copies or 0
         label = product_label or pt.delivery_slip_zpl2_label_id
@@ -174,11 +178,15 @@ class StockPicking(models.Model):
     def _resolve_return_slip_zpl_label(self):
         """Resolve the ZPL label for the return slip of this picking.
 
-        Returns (label, copies). label is False if no ZPL label configured.
+        Returns (label, copies). label is False if no ZPL label configured
+        or the product is marked "no print return slip".
         """
         self.ensure_one()
         pt = self.picking_type_id
         product = self.move_ids[:1].product_id.product_tmpl_id if self.move_ids else False
+        # Skip when the product is marked "no print picking return slip"
+        if product and product.picking_return_slip_zpl_no_print:
+            return False, 0
         product_label = product and product.picking_return_slip_zpl_label_id
         product_copies = product and product.picking_return_slip_zpl_copies or 0
         label = product_label or pt.return_slip_zpl2_label_id
@@ -222,8 +230,22 @@ class StockPicking(models.Model):
             )
             or p.picking_type_id.delivery_slip_zpl2_label_id
         )
+        # A picking goes ZPL when: product has a delivery slip ZPL label, OR
+        # the operation type format is ZPL and has a ZPL label configured.
         custom_delivery = pickings_to_print.filtered(
-            lambda p: p._resolve_delivery_slip_zpl_label()[0]
+            lambda p: (
+                p._resolve_delivery_slip_zpl_label()[0]
+                and (
+                    any(
+                        t.picking_delivery_slip_zpl_label_id
+                        for t in p.move_ids.product_id.product_tmpl_id
+                    )
+                    or (
+                        p.picking_type_id.delivery_slip_label_to_print == "zpl"
+                        and p.picking_type_id.delivery_slip_zpl2_label_id
+                    )
+                )
+            )
         )
         for picking in custom_delivery:
             label, copies = picking._resolve_delivery_slip_zpl_label()
@@ -249,14 +271,35 @@ class StockPicking(models.Model):
                     label.name,
                     picking.name,
                 )
-        standard_delivery = pickings_to_print - custom_delivery
-        if standard_delivery:
-            action = (
-                self.env.ref("stock.action_report_delivery")
-                .report_action(standard_delivery.ids, config=False)
+        standard_delivery = (
+            pickings_to_print
+            - custom_delivery
+            # Exclude pickings whose products are marked "no print delivery slip"
+            - pickings_to_print.filtered(
+                lambda p: any(
+                    t.picking_delivery_slip_zpl_no_print
+                    for t in p.move_ids.product_id.product_tmpl_id
+                )
             )
-            clean_action(action, self.env)
-            report_actions.append(action)
+        )
+        if standard_delivery:
+            default_report = self.env.ref(
+                "stock.action_report_delivery", raise_if_not_found=False
+            )
+            pickings_by_pdf_report = standard_delivery.grouped(
+                lambda p: p.picking_type_id.delivery_slip_pdf_report_id.id
+            )
+            for report_id, pickings in pickings_by_pdf_report.items():
+                report = (
+                    self.env["ir.actions.report"].browse(report_id)
+                    if report_id
+                    else default_report
+                )
+                if not report:
+                    continue
+                action = report.report_action(pickings.ids, config=False)
+                clean_action(action, self.env)
+                report_actions.append(action)
 
         # --- Return slip: split into ZPL direct-print vs native PDF ---
         pickings_print_return_slip = self.filtered(
@@ -268,7 +311,19 @@ class StockPicking(models.Model):
             or p.picking_type_id.return_slip_zpl2_label_id
         )
         custom_return = pickings_print_return_slip.filtered(
-            lambda p: p._resolve_return_slip_zpl_label()[0]
+            lambda p: (
+                p._resolve_return_slip_zpl_label()[0]
+                and (
+                    any(
+                        t.picking_return_slip_zpl_label_id
+                        for t in p.move_ids.product_id.product_tmpl_id
+                    )
+                    or (
+                        p.picking_type_id.return_slip_label_to_print == "zpl"
+                        and p.picking_type_id.return_slip_zpl2_label_id
+                    )
+                )
+            )
         )
         for picking in custom_return:
             label, copies = picking._resolve_return_slip_zpl_label()
@@ -294,14 +349,35 @@ class StockPicking(models.Model):
                     label.name,
                     picking.name,
                 )
-        standard_return = pickings_print_return_slip - custom_return
-        if standard_return:
-            action = (
-                self.env.ref("stock.return_label_report")
-                .report_action(standard_return.ids, config=False)
+        standard_return = (
+            pickings_print_return_slip
+            - custom_return
+            # Exclude pickings whose products are marked "no print return slip"
+            - pickings_print_return_slip.filtered(
+                lambda p: any(
+                    t.picking_return_slip_zpl_no_print
+                    for t in p.move_ids.product_id.product_tmpl_id
+                )
             )
-            clean_action(action, self.env)
-            report_actions.append(action)
+        )
+        if standard_return:
+            default_report = self.env.ref(
+                "stock.return_label_report", raise_if_not_found=False
+            )
+            pickings_by_pdf_report = standard_return.grouped(
+                lambda p: p.picking_type_id.return_slip_pdf_report_id.id
+            )
+            for report_id, pickings in pickings_by_pdf_report.items():
+                report = (
+                    self.env["ir.actions.report"].browse(report_id)
+                    if report_id
+                    else default_report
+                )
+                if not report:
+                    continue
+                action = report.report_action(pickings.ids, config=False)
+                clean_action(action, self.env)
+                report_actions.append(action)
 
         if self.env.user.has_group("stock.group_reception_report"):
             reception_reports_to_print = self.filtered(

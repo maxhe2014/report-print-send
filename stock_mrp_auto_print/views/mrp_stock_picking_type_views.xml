@@ -47,6 +47,15 @@
                            invisible="not auto_print_done_production_order"/>
                 </div>
                 <div class="o_wrap_label"
+                     invisible="not auto_print_done_production_order or production_order_label_to_print != 'pdf'">&#160;</div>
+                <div class="o_row"
+                     invisible="not auto_print_done_production_order or production_order_label_to_print != 'pdf'">
+                    <label for="production_order_pdf_report_id" string="PDF Report:" class="fw-bold"/>
+                    <field name="production_order_pdf_report_id" nolabel="1"
+                           options="{'no_create': True, 'no_create_edit': True}"
+                           placeholder="Default production order report"/>
+                </div>
+                <div class="o_wrap_label"
                      invisible="not auto_print_done_production_order or production_order_label_to_print != 'zpl'">&#160;</div>
                 <div class="o_row"
                      invisible="not auto_print_done_production_order or production_order_label_to_print != 'zpl'">

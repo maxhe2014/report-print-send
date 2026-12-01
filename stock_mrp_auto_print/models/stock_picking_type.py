@@ -97,8 +97,18 @@ class StockPickingType(models.Model):
         default="pdf",
         help=(
             "Format used when auto-printing the production order document "
-            "after a MO is done. PDF uses the native Odoo report; ZPL uses "
-            "the custom ZPL II label configured below."
+            "after a MO is done. PDF uses the configured PDF report below; "
+            "ZPL uses the custom ZPL II label configured below."
+        ),
+    )
+    production_order_pdf_report_id = fields.Many2one(
+        comodel_name="ir.actions.report",
+        string="Production Order PDF Report",
+        domain="[('model', '=', 'mrp.production')]",
+        help=(
+            "PDF report to auto-print when production_order_label_to_print "
+            "is set to PDF. Leave empty to use the native production order "
+            "report (mrp.action_report_production_order)."
         ),
     )
     production_order_zpl2_label_id = fields.Many2one(
@@ -119,14 +129,35 @@ class StockPickingType(models.Model):
     )
 
     # --- Picking (stock.picking) document custom ZPL labels ---
+    delivery_slip_label_to_print = fields.Selection(
+        [("pdf", "PDF"), ("zpl", "ZPL")],
+        string="Delivery Slip Print Format",
+        default="pdf",
+        help=(
+            "Format used when auto-printing the delivery slip document at "
+            "picking validation. PDF uses the configured PDF report below; "
+            "ZPL uses the custom ZPL II label configured below."
+        ),
+    )
+    delivery_slip_pdf_report_id = fields.Many2one(
+        comodel_name="ir.actions.report",
+        string="Delivery Slip PDF Report",
+        domain="[('model', '=', 'stock.picking')]",
+        help=(
+            "PDF report to auto-print when delivery_slip_label_to_print "
+            "is set to PDF. Leave empty to use the native delivery slip "
+            "report (stock.action_report_delivery)."
+        ),
+    )
     delivery_slip_zpl2_label_id = fields.Many2one(
         comodel_name="printing.label.zpl2",
         string="Delivery Slip Custom ZPL Label",
         domain="[('model_id.model', '=', 'stock.picking')]",
         help=(
-            "Custom ZPL II label for the delivery slip document. When set, "
-            "the native PDF delivery slip report is replaced by direct ZPL "
-            "II printing to the configured printer at picking validation. "
+            "Custom ZPL II label for the delivery slip document. Used when "
+            "delivery_slip_label_to_print is set to ZPL. When set, the "
+            "native PDF delivery slip report is replaced by direct ZPL II "
+            "printing to the configured printer at picking validation. "
             "Used when no product-level delivery slip ZPL label is defined."
         ),
     )
@@ -135,14 +166,35 @@ class StockPickingType(models.Model):
         default=1,
         help="Default number of copies for custom ZPL delivery slip labels. 0 = use default 1.",
     )
+    return_slip_label_to_print = fields.Selection(
+        [("pdf", "PDF"), ("zpl", "ZPL")],
+        string="Return Slip Print Format",
+        default="pdf",
+        help=(
+            "Format used when auto-printing the return slip document at "
+            "picking validation. PDF uses the configured PDF report below; "
+            "ZPL uses the custom ZPL II label configured below."
+        ),
+    )
+    return_slip_pdf_report_id = fields.Many2one(
+        comodel_name="ir.actions.report",
+        string="Return Slip PDF Report",
+        domain="[('model', '=', 'stock.picking')]",
+        help=(
+            "PDF report to auto-print when return_slip_label_to_print is "
+            "set to PDF. Leave empty to use the native return slip report "
+            "(stock.return_label_report)."
+        ),
+    )
     return_slip_zpl2_label_id = fields.Many2one(
         comodel_name="printing.label.zpl2",
         string="Return Slip Custom ZPL Label",
         domain="[('model_id.model', '=', 'stock.picking')]",
         help=(
-            "Custom ZPL II label for the return slip document. When set, "
-            "the native PDF return slip report is replaced by direct ZPL "
-            "II printing to the configured printer at picking validation. "
+            "Custom ZPL II label for the return slip document. Used when "
+            "return_slip_label_to_print is set to ZPL. When set, the "
+            "native PDF return slip report is replaced by direct ZPL II "
+            "printing to the configured printer at picking validation. "
             "Used when no product-level return slip ZPL label is defined."
         ),
     )

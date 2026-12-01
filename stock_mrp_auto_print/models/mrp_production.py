@@ -273,14 +273,26 @@ class MrpProduction(models.Model):
                 report=None, content=zpl_content, doc_format="raw"
             )
 
-        # Native PDF production order report
+        # Native PDF production order report (use the operation type's
+        # selected PDF report when configured; fall back to native).
         if standard_pdf_productions:
-            action = (
-                self.env.ref("mrp.action_report_production_order")
-                .report_action(standard_pdf_productions.ids, config=False)
+            productions_by_pdf_report = standard_pdf_productions.grouped(
+                lambda p: p.picking_type_id.production_order_pdf_report_id.id
             )
-            clean_action(action, self.env)
-            report_actions.append(action)
+            default_report = self.env.ref(
+                "mrp.action_report_production_order", raise_if_not_found=False
+            )
+            for report_id, productions in productions_by_pdf_report.items():
+                report = (
+                    self.env["ir.actions.report"].browse(report_id)
+                    if report_id
+                    else default_report
+                )
+                if not report:
+                    continue
+                action = report.report_action(productions.ids, config=False)
+                clean_action(action, self.env)
+                report_actions.append(action)
         # Product-level override: a product with both a ZPL template and
         # copies > 0 is always printed, even when the operation type's
         # auto-print switch is off (unless the product is marked "no print",

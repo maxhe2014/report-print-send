@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 08:41+0000\n"
-"PO-Revision-Date: 2026-11-27 08:41+0000\n"
+"POT-Creation-Date: 2026-12-01 03:44+0000\n"
+"PO-Revision-Date: 2026-12-01 03:44+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -30,30 +30,15 @@ msgid "%(field)s must be between 0 and 6 (0 = use operation type setting)."
 msgstr ""
 
 #. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Copies"
-msgstr ""
-
-#. module: stock_mrp_auto_print
 #: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_inherit_mrp_zpl2
 #: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_zpl2
 msgid "Copies:"
 msgstr ""
 
 #. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Created Copies"
-msgstr ""
-
-#. module: stock_mrp_auto_print
 #: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__zpl_created_lot_copies
 #: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__zpl_created_lot_copies
 msgid "Created Lot Label Copies"
-msgstr ""
-
-#. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Created Lot/SN ZPL Label"
 msgstr ""
 
 #. module: stock_mrp_auto_print
@@ -80,6 +65,26 @@ msgid ""
 msgstr ""
 
 #. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__picking_delivery_slip_zpl_label_id
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__picking_delivery_slip_zpl_label_id
+msgid ""
+"Custom ZPL II label for the delivery slip document when a picking (transfer)"
+" is done. If set, it replaces the native PDF delivery slip report with "
+"direct ZPL II printing. If not set, the operation type's delivery slip ZPL "
+"template applies."
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__delivery_slip_zpl2_label_id
+msgid ""
+"Custom ZPL II label for the delivery slip document. Used when "
+"delivery_slip_label_to_print is set to ZPL. When set, the native PDF "
+"delivery slip report is replaced by direct ZPL II printing to the configured"
+" printer at picking validation. Used when no product-level delivery slip ZPL"
+" label is defined."
+msgstr ""
+
+#. module: stock_mrp_auto_print
 #: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__production_order_zpl2_label_id
 #: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__production_order_zpl2_label_id
 msgid ""
@@ -95,6 +100,26 @@ msgid ""
 "Custom ZPL II label for the production order document. Used when "
 "production_order_label_to_print is set to ZPL. If not set, the operation "
 "type does not auto-print ZPL for production orders; use PDF instead."
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__picking_return_slip_zpl_label_id
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__picking_return_slip_zpl_label_id
+msgid ""
+"Custom ZPL II label for the return slip document when a picking (transfer) "
+"is done. If set, it replaces the native PDF return slip report with direct "
+"ZPL II printing. If not set, the operation type's return slip ZPL template "
+"applies."
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__return_slip_zpl2_label_id
+msgid ""
+"Custom ZPL II label for the return slip document. Used when "
+"return_slip_label_to_print is set to ZPL. When set, the native PDF return "
+"slip report is replaced by direct ZPL II printing to the configured printer "
+"at picking validation. Used when no product-level return slip ZPL label is "
+"defined."
 msgstr ""
 
 #. module: stock_mrp_auto_print
@@ -123,6 +148,11 @@ msgid ""
 msgstr ""
 
 #. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_zpl2
+msgid "Default delivery slip report"
+msgstr ""
+
+#. module: stock_mrp_auto_print
 #. odoo-python
 #: code:addons/stock_mrp_auto_print/models/mrp_production.py:0
 #: code:addons/stock_mrp_auto_print/models/stock_picking.py:0
@@ -143,10 +173,24 @@ msgid ""
 msgstr ""
 
 #. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__delivery_slip_zpl2_copies
+msgid ""
+"Default number of copies for custom ZPL delivery slip labels. 0 = use "
+"default 1."
+msgstr ""
+
+#. module: stock_mrp_auto_print
 #: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__production_order_zpl2_copies
 msgid ""
 "Default number of copies for custom ZPL production order labels. 0 = use "
 "default 1."
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__return_slip_zpl2_copies
+msgid ""
+"Default number of copies for custom ZPL return slip labels. 0 = use default "
+"1."
 msgstr ""
 
 #. module: stock_mrp_auto_print
@@ -175,8 +219,33 @@ msgid "Default number of copies for product labels. 0 = use default 1."
 msgstr ""
 
 #. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Done Copies"
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_inherit_mrp_zpl2
+msgid "Default production order report"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_zpl2
+msgid "Default return slip report"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__delivery_slip_zpl2_label_id
+msgid "Delivery Slip Custom ZPL Label"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__delivery_slip_pdf_report_id
+msgid "Delivery Slip PDF Report"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__delivery_slip_label_to_print
+msgid "Delivery Slip Print Format"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__delivery_slip_zpl2_copies
+msgid "Delivery Slip ZPL Copies"
 msgstr ""
 
 #. module: stock_mrp_auto_print
@@ -192,22 +261,33 @@ msgid "Done Lot Label Copies"
 msgstr ""
 
 #. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Done Lot/SN ZPL Label"
-msgstr ""
-
-#. module: stock_mrp_auto_print
 #: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__zpl_done_lot_label_id
 #: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__zpl_done_lot_label_id
 msgid "Done Lot/SN ZPL Label Template"
 msgstr ""
 
 #. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__delivery_slip_label_to_print
+msgid ""
+"Format used when auto-printing the delivery slip document at picking "
+"validation. PDF uses the configured PDF report below; ZPL uses the custom "
+"ZPL II label configured below."
+msgstr ""
+
+#. module: stock_mrp_auto_print
 #: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__production_order_label_to_print
 msgid ""
 "Format used when auto-printing the production order document after a MO is "
-"done. PDF uses the native Odoo report; ZPL uses the custom ZPL II label "
-"configured below."
+"done. PDF uses the configured PDF report below; ZPL uses the custom ZPL II "
+"label configured below."
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__return_slip_label_to_print
+msgid ""
+"Format used when auto-printing the return slip document at picking "
+"validation. PDF uses the configured PDF report below; ZPL uses the custom "
+"ZPL II label configured below."
 msgstr ""
 
 #. module: stock_mrp_auto_print
@@ -246,8 +326,31 @@ msgstr ""
 
 #. module: stock_mrp_auto_print
 #: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_inherit_mrp_zpl2
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
 msgid "Lot/SN Labels"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__picking_delivery_slip_zpl_no_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__picking_delivery_slip_zpl_no_print
+msgid "No Print Picking Delivery Slip"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__picking_lot_zpl_no_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__picking_lot_zpl_no_print
+msgid "No Print Picking Lot/SN Label"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__picking_product_zpl_no_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__picking_product_zpl_no_print
+msgid "No Print Picking Product Label"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__picking_return_slip_zpl_no_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__picking_return_slip_zpl_no_print
+msgid "No Print Picking Return Slip"
 msgstr ""
 
 #. module: stock_mrp_auto_print
@@ -285,6 +388,30 @@ msgid ""
 msgstr ""
 
 #. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__picking_lot_zpl_copies
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__picking_lot_zpl_copies
+msgid ""
+"Number of copies for picking lot/SN ZPL labels. 0 = use the operation type "
+"setting."
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__picking_product_zpl_copies
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__picking_product_zpl_copies
+msgid ""
+"Number of copies for picking product ZPL labels. 0 = use the operation type "
+"setting."
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__picking_delivery_slip_zpl_copies
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__picking_delivery_slip_zpl_copies
+msgid ""
+"Number of copies for the delivery slip ZPL label. 0 = use the operation type"
+" setting."
+msgstr ""
+
+#. module: stock_mrp_auto_print
 #: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__zpl_copies_per_label
 #: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__zpl_copies_per_label
 msgid ""
@@ -301,8 +428,48 @@ msgid ""
 msgstr ""
 
 #. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__picking_return_slip_zpl_copies
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__picking_return_slip_zpl_copies
+msgid ""
+"Number of copies for the return slip ZPL label. 0 = use the operation type "
+"setting."
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields.selection,name:stock_mrp_auto_print.selection__stock_picking_type__delivery_slip_label_to_print__pdf
 #: model:ir.model.fields.selection,name:stock_mrp_auto_print.selection__stock_picking_type__production_order_label_to_print__pdf
+#: model:ir.model.fields.selection,name:stock_mrp_auto_print.selection__stock_picking_type__return_slip_label_to_print__pdf
 msgid "PDF"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_inherit_mrp_zpl2
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_zpl2
+msgid "PDF Report:"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__delivery_slip_pdf_report_id
+msgid ""
+"PDF report to auto-print when delivery_slip_label_to_print is set to PDF. "
+"Leave empty to use the native delivery slip report "
+"(stock.action_report_delivery)."
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__production_order_pdf_report_id
+msgid ""
+"PDF report to auto-print when production_order_label_to_print is set to PDF."
+" Leave empty to use the native production order report "
+"(mrp.action_report_production_order)."
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__return_slip_pdf_report_id
+msgid ""
+"PDF report to auto-print when return_slip_label_to_print is set to PDF. "
+"Leave empty to use the native return slip report "
+"(stock.return_label_report)."
 msgstr ""
 
 #. module: stock_mrp_auto_print
@@ -316,8 +483,61 @@ msgid "Package Label Copies"
 msgstr ""
 
 #. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__picking_delivery_slip_zpl_copies
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__picking_delivery_slip_zpl_copies
+msgid "Picking Delivery Slip ZPL Copies"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__picking_delivery_slip_zpl_label_id
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__picking_delivery_slip_zpl_label_id
+msgid "Picking Delivery Slip ZPL Label"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__picking_lot_zpl_copies
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__picking_lot_zpl_copies
+msgid "Picking Lot/SN ZPL Copies"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__picking_lot_zpl_label_id
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__picking_lot_zpl_label_id
+msgid "Picking Lot/SN ZPL Label"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__picking_product_zpl_copies
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__picking_product_zpl_copies
+msgid "Picking Product ZPL Copies"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__picking_product_zpl_label_id
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__picking_product_zpl_label_id
+msgid "Picking Product ZPL Label"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__picking_return_slip_zpl_copies
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__picking_return_slip_zpl_copies
+msgid "Picking Return Slip ZPL Copies"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__picking_return_slip_zpl_label_id
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__picking_return_slip_zpl_label_id
+msgid "Picking Return Slip ZPL Label"
+msgstr ""
+
+#. module: stock_mrp_auto_print
 #: model:ir.model,name:stock_mrp_auto_print.model_stock_picking_type
 msgid "Picking Type"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_zpl2
+msgid "Print as:"
 msgstr ""
 
 #. module: stock_mrp_auto_print
@@ -328,11 +548,6 @@ msgstr ""
 #. module: stock_mrp_auto_print
 #: model:ir.model,name:stock_mrp_auto_print.model_product_template
 msgid "Product"
-msgstr ""
-
-#. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Product Copies"
 msgstr ""
 
 #. module: stock_mrp_auto_print
@@ -347,13 +562,7 @@ msgstr ""
 
 #. module: stock_mrp_auto_print
 #: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_inherit_mrp_zpl2
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
 msgid "Product Labels"
-msgstr ""
-
-#. module: stock_mrp_auto_print
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Product ZPL Label"
 msgstr ""
 
 #. module: stock_mrp_auto_print
@@ -371,13 +580,17 @@ msgstr ""
 #. module: stock_mrp_auto_print
 #: model:ir.model,name:stock_mrp_auto_print.model_mrp_production
 #: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_inherit_mrp_zpl2
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
 msgid "Production Order"
 msgstr ""
 
 #. module: stock_mrp_auto_print
 #: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__production_order_zpl2_label_id
 msgid "Production Order Custom ZPL Label"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__production_order_pdf_report_id
+msgid "Production Order PDF Report"
 msgstr ""
 
 #. module: stock_mrp_auto_print
@@ -395,13 +608,32 @@ msgstr ""
 #. module: stock_mrp_auto_print
 #: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_product__production_order_zpl2_label_id
 #: model:ir.model.fields,field_description:stock_mrp_auto_print.field_product_template__production_order_zpl2_label_id
-#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
 msgid "Production Order ZPL Label"
 msgstr ""
 
 #. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__return_slip_zpl2_label_id
+msgid "Return Slip Custom ZPL Label"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__return_slip_pdf_report_id
+msgid "Return Slip PDF Report"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__return_slip_label_to_print
+msgid "Return Slip Print Format"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__return_slip_zpl2_copies
+msgid "Return Slip ZPL Copies"
+msgstr ""
+
+#. module: stock_mrp_auto_print
 #: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
-msgid "Stock/MRP Labels"
+msgid "Stock/MRP 标签"
 msgstr ""
 
 #. module: stock_mrp_auto_print
@@ -410,11 +642,29 @@ msgid "Transfer"
 msgstr ""
 
 #. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__picking_lot_zpl_no_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__picking_lot_zpl_no_print
+msgid ""
+"When checked, lot/SN labels for this product are skipped during automatic "
+"picking printing (transfer scenario only; manufacturing printing is not "
+"affected)."
+msgstr ""
+
+#. module: stock_mrp_auto_print
 #: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__zpl_no_print
 #: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__zpl_no_print
 msgid ""
 "When checked, lot/SN labels for this product are skipped during automatic "
 "printing (both ZPL and standard flows)."
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__picking_product_zpl_no_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__picking_product_zpl_no_print
+msgid ""
+"When checked, product labels for this product are skipped during automatic "
+"picking printing (transfer scenario only; manufacturing printing is not "
+"affected)."
 msgstr ""
 
 #. module: stock_mrp_auto_print
@@ -434,7 +684,25 @@ msgid ""
 msgstr ""
 
 #. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__picking_delivery_slip_zpl_no_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__picking_delivery_slip_zpl_no_print
+msgid ""
+"When checked, the delivery slip for this product is skipped during automatic"
+" picking printing, even when the operation type has auto-print enabled."
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__picking_return_slip_zpl_no_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__picking_return_slip_zpl_no_print
+msgid ""
+"When checked, the return slip for this product is skipped during automatic "
+"picking printing, even when the operation type has auto-print enabled."
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields.selection,name:stock_mrp_auto_print.selection__stock_picking_type__delivery_slip_label_to_print__zpl
 #: model:ir.model.fields.selection,name:stock_mrp_auto_print.selection__stock_picking_type__production_order_label_to_print__zpl
+#: model:ir.model.fields.selection,name:stock_mrp_auto_print.selection__stock_picking_type__return_slip_label_to_print__zpl
 msgid "ZPL"
 msgstr ""
 
@@ -442,6 +710,24 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_inherit_mrp_zpl2
 #: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_zpl2
 msgid "ZPL Label Template:"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__picking_lot_zpl_label_id
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__picking_lot_zpl_label_id
+msgid ""
+"ZPL label template for lot/SN labels during picking (transfer) automatic "
+"printing. Takes priority over the operation type's default lot/SN ZPL label."
+" Does NOT affect manufacturing printing."
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_product__picking_product_zpl_label_id
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_product_template__picking_product_zpl_label_id
+msgid ""
+"ZPL label template for product labels during picking (transfer) automatic "
+"printing. Takes priority over the operation type's default product ZPL "
+"label. Does NOT affect manufacturing printing."
 msgstr ""
 
 #. module: stock_mrp_auto_print
@@ -458,4 +744,154 @@ msgstr ""
 msgid ""
 "ZPL label template used when a manufacturing order is done. If not set, the "
 "operation type's done lot/SN template applies."
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "不打印交货条"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "不打印产品标签"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "不打印回执单"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "不打印批次/SN 标签"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "不打印拣货产品标签"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "不打印拣货批次/SN 标签"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "不打印生产订单标签"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "交货条 (Delivery Slip)"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "交货条 ZPL 标签"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "交货条款数"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "产品 ZPL 标签"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "产品标签 (Product)"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "份数"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "回执单 (Return Slip)"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "回执单 ZPL 标签"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "回执单份数"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "完成份数"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "完成批次/SN ZPL 标签"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "库存标签 (Stock / Picking)"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "批次/SN 标签 (Lot/SN)"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "批次/序列号标签 (Lot/SN)"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "拣货产品 ZPL 标签"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "拣货产品份数"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "拣货批次/SN ZPL 标签"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "拣货批次/SN 份数"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "新建份数"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "新建批次/SN ZPL 标签"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "标签份数"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "生产订单 (Production Order)"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
+msgid "生产订单 ZPL 标签"
 msgstr ""

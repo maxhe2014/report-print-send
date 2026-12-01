@@ -157,6 +157,14 @@ class ProductTemplate(models.Model):
             "0 = use the operation type setting."
         ),
     )
+    picking_delivery_slip_zpl_no_print = fields.Boolean(
+        string="No Print Picking Delivery Slip",
+        help=(
+            "When checked, the delivery slip for this product is skipped "
+            "during automatic picking printing, even when the operation "
+            "type has auto-print enabled."
+        ),
+    )
     # Return slip (replaces native PDF report with direct ZPL printing)
     picking_return_slip_zpl_label_id = fields.Many2one(
         comodel_name="printing.label.zpl2",
@@ -176,6 +184,14 @@ class ProductTemplate(models.Model):
         help=(
             "Number of copies for the return slip ZPL label. "
             "0 = use the operation type setting."
+        ),
+    )
+    picking_return_slip_zpl_no_print = fields.Boolean(
+        string="No Print Picking Return Slip",
+        help=(
+            "When checked, the return slip for this product is skipped "
+            "during automatic picking printing, even when the operation "
+            "type has auto-print enabled."
         ),
     )
 
