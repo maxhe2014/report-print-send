@@ -255,11 +255,18 @@ class RepairOrder(models.Model):
                 direct_repair_order_repairs |= repair
         standard_pdf_repairs = repair_orders_to_print - direct_repair_order_repairs
         if standard_pdf_repairs:
-            action = self.env.ref("repair.action_report_repair_order").report_action(
-                standard_pdf_repairs.ids, config=False
+            repairs_by_pdf_report = standard_pdf_repairs.grouped(
+                lambda repair: repair.picking_type_id.repair_order_pdf_report_id
             )
-            clean_action(action, self.env)
-            report_actions.append(action)
+            for pdf_report, repairs in repairs_by_pdf_report.items():
+                if pdf_report:
+                    action = pdf_report.report_action(repairs.ids, config=False)
+                else:
+                    action = self.env.ref(
+                        "repair.action_report_repair_order"
+                    ).report_action(repairs.ids, config=False)
+                clean_action(action, self.env)
+                report_actions.append(action)
 
         repairs_to_print = (
             self.filtered(
@@ -268,17 +275,11 @@ class RepairOrder(models.Model):
             )
             - direct_product_repairs
         )
-        repairs_by_print_format = repairs_to_print.grouped(
-            lambda repair: repair.picking_type_id.repair_product_label_to_print
-        )
-        for print_format in repairs_to_print.picking_type_id.mapped(
-            "repair_product_label_to_print"
-        ):
-            repairs = repairs_by_print_format.get(print_format)
+        if repairs_to_print:
             wizard = self.env["product.label.layout"].create(
                 {
-                    "product_ids": repairs.product_id.ids,
-                    "print_format": "4x12" if print_format == "pdf" else "zpl",
+                    "product_ids": repairs_to_print.product_id.ids,
+                    "print_format": "4x12",
                     "custom_quantity": 1,
                 }
             )
@@ -294,20 +295,9 @@ class RepairOrder(models.Model):
                 )
                 - direct_lot_repairs
             )
-            repairs_by_print_format = repairs_to_print.grouped(
-                lambda repair: repair.picking_type_id.done_repair_lot_label_to_print
-            )
-            for print_format in repairs_to_print.picking_type_id.mapped(
-                "done_repair_lot_label_to_print"
-            ):
-                repairs = repairs_by_print_format.get(print_format)
-                report_xmlid = (
-                    "stock.action_report_lot_label"
-                    if print_format == "pdf"
-                    else "stock.label_lot_template"
-                )
-                action = self.env.ref(report_xmlid).report_action(
-                    repairs.lot_id.ids, config=False
+            if repairs_to_print:
+                action = self.env.ref("stock.action_report_lot_label").report_action(
+                    repairs_to_print.lot_id.ids, config=False
                 )
                 clean_action(action, self.env)
                 report_actions.append(action)

@@ -35,6 +35,12 @@
                                 />
                             </div>
                             <field
+                                name="repair_order_pdf_report_id"
+                                invisible="not auto_print_done_repair_order or repair_order_label_to_print != 'pdf'"
+                                options="{'no_create': True, 'no_create_edit': True}"
+                                placeholder="Default repair order report"
+                            />
+                            <field
                                 name="repair_order_zpl2_label_id"
                                 invisible="not auto_print_done_repair_order or repair_order_label_to_print == 'pdf'"
                                 options="{'no_create': True, 'no_create_edit': True}"
@@ -43,26 +49,10 @@
                                 name="repair_order_zpl2_copies"
                                 invisible="not auto_print_done_repair_order or repair_order_label_to_print == 'pdf' or not repair_order_zpl2_label_id"
                             />
-                            <label
-                                for="auto_print_done_repair_product_labels"
+                            <field
+                                name="auto_print_done_repair_product_labels"
                                 string="Product Labels"
                             />
-                            <div class="o_row">
-                                <field
-                                    name="auto_print_done_repair_product_labels"
-                                    string="Product Labels"
-                                />
-                                <label
-                                    for="repair_product_label_to_print"
-                                    string="Print labels as:"
-                                    invisible="not auto_print_done_repair_product_labels"
-                                    class="fw-bold"
-                                />
-                                <field
-                                    name="repair_product_label_to_print"
-                                    invisible="not auto_print_done_repair_product_labels"
-                                />
-                            </div>
                             <field
                                 name="repair_product_zpl2_label_id"
                                 invisible="not auto_print_done_repair_product_labels"
@@ -72,24 +62,11 @@
                                 name="repair_product_zpl2_copies"
                                 invisible="not auto_print_done_repair_product_labels or not repair_product_zpl2_label_id"
                             />
-                            <label
-                                for="auto_print_done_repair_lot"
+                            <field
+                                name="auto_print_done_repair_lot"
                                 string="Lot/SN Labels"
                                 groups="stock.group_production_lot"
                             />
-                            <div class="o_row" groups="stock.group_production_lot">
-                                <field name="auto_print_done_repair_lot" string="Lot/SN Labels" />
-                                <label
-                                    for="done_repair_lot_label_to_print"
-                                    string="Print labels as:"
-                                    invisible="not auto_print_done_repair_lot"
-                                    class="fw-bold"
-                                />
-                                <field
-                                    name="done_repair_lot_label_to_print"
-                                    invisible="not auto_print_done_repair_lot"
-                                />
-                            </div>
                             <field
                                 name="done_repair_lot_zpl2_label_id"
                                 invisible="not auto_print_done_repair_lot"
@@ -98,7 +75,7 @@
                             />
                             <field
                                 name="done_repair_lot_zpl2_copies"
-                                invisible="not auto_print_done_repair_lot or not done_repair_lot_zpl2_label_id"
+                                invisible="not auto_print_done_repair_lot"
                                 groups="stock.group_production_lot"
                             />
                         </group>

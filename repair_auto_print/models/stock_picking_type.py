@@ -33,6 +33,16 @@ class StockPickingType(models.Model):
             "PDF instead."
         ),
     )
+    repair_order_pdf_report_id = fields.Many2one(
+        comodel_name="ir.actions.report",
+        string="Repair Order PDF Report",
+        domain="[('model', '=', 'repair.order')]",
+        help=(
+            "PDF report used when auto-printing the repair order document "
+            "after a repair is completed. Leave empty to use the native "
+            "repair order report."
+        ),
+    )
     repair_order_zpl2_copies = fields.Integer(
         string="Default Repair Order ZPL Copies",
         default=1,
