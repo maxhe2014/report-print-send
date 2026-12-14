@@ -252,9 +252,13 @@ class PrintingPrinter(models.Model):
             connection = printer.server_id._open_connection()
             connection.cancelAllJobs(name=printer.system_name, purge_jobs=purge_jobs)
 
-        # Update jobs' states into Odoo
-        self.mapped("server_id").update_jobs(which="completed")
-
+        # Job/printer states are refreshed asynchronously by the
+        # "Update Printers Jobs" scheduled action (runs every minute).
+        # Updating them synchronously here would call update_jobs(), which in
+        # turn calls update_printers() and getPPD3() for every printer. On slow
+        # or network printers getPPD3() can take 10-20s each, blocking the HTTP
+        # request for minutes and leaving the web client stuck on "Loading"
+        # until the worker times out.
         return True
 
     def enable(self):
@@ -290,4 +294,6 @@ class PrintingPrinter(models.Model):
             else:
                 connection.printTestPage(printer.system_name)
 
-        self.mapped("server_id").update_jobs(which="completed")
+        # See cancel_all_jobs(): job states are refreshed asynchronously by the
+        # "Update Printers Jobs" scheduled action to avoid blocking the request.
+
