@@ -42,6 +42,22 @@ class ProductTemplate(models.Model):
             "to use the repair operation type's default template."
         ),
     )
+    refurbish_product_zpl2_label_id = fields.Many2one(
+        comodel_name="printing.label.zpl2",
+        string="Refurbished Product ZPL II Label",
+        domain=[
+            (
+                "model_id.model",
+                "in",
+                ["repair.order", "product.product", "product.template"],
+            )
+        ],
+        help=(
+            "Refurbish-specific product label shared by all variants. It takes "
+            "priority over the operation type's refurbish default and normal "
+            "repair templates. Leave empty to use those fallback templates."
+        ),
+    )
     repair_product_zpl2_copies = fields.Integer(
         string="Repair Product Label Copies",
         default=0,
@@ -57,6 +73,16 @@ class ProductTemplate(models.Model):
         help=(
             "Repair-specific lot/SN label shared by all variants. Leave empty "
             "to use the repair operation type's default template."
+        ),
+    )
+    refurbish_lot_zpl2_label_id = fields.Many2one(
+        comodel_name="printing.label.zpl2",
+        string="Refurbished Lot/SN ZPL II Label",
+        domain=[("model_id.model", "=", "stock.lot")],
+        help=(
+            "Refurbish-specific lot/SN label shared by all variants. It takes "
+            "priority over the operation type's refurbish default and normal "
+            "repair templates. Leave empty to use those fallback templates."
         ),
     )
     done_repair_lot_zpl2_copies = fields.Integer(

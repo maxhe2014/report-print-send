@@ -3,6 +3,8 @@
 
 from odoo import fields, models
 
+from .zpl2_patch import ZPL2_GENERATION_CONTEXT
+
 
 class PrintingLabelZpl2(models.Model):
     """Make the 'Action' menu toggle act on a single label template.
@@ -52,6 +54,12 @@ class PrintingLabelZpl2(models.Model):
         """Expose ``env`` to the label data expressions."""
         eval_args = dict(eval_args, env=record.env)
         return super()._get_component_data(record, component, eval_args)
+
+    def _generate_zpl2_components_data(self, label_data, record, *args, **kwargs):
+        """Flag the generation context read by the component overrides."""
+        return super(
+            PrintingLabelZpl2, self.with_context(**{ZPL2_GENERATION_CONTEXT: True})
+        )._generate_zpl2_components_data(label_data, record, *args, **kwargs)
 
     def _generate_zpl2_data(self, record, page_count=1, **extra):
         data = super()._generate_zpl2_data(record, page_count=page_count, **extra)

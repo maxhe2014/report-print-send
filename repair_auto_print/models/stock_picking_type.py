@@ -84,6 +84,22 @@ class StockPickingType(models.Model):
             "A custom ZPL II label takes priority over the native label format."
         ),
     )
+    refurbish_product_zpl2_label_id = fields.Many2one(
+        comodel_name="printing.label.zpl2",
+        string="Default Refurbished Product ZPL II Label",
+        domain=[
+            (
+                "model_id.model",
+                "in",
+                ["repair.order", "product.product", "product.template"],
+            )
+        ],
+        help=(
+            "Default product label for refurbish repairs. The product-level "
+            "refurbish label takes priority. If empty, the normal repair "
+            "product label is used as a fallback."
+        ),
+    )
     repair_product_zpl2_copies = fields.Integer(
         string="Default Repair Product Label Copies",
         default=1,
@@ -96,6 +112,16 @@ class StockPickingType(models.Model):
         help=(
             "Used when the repaired product has no repair-specific lot/SN label. "
             "A custom ZPL II label takes priority over the native label format."
+        ),
+    )
+    refurbish_lot_zpl2_label_id = fields.Many2one(
+        comodel_name="printing.label.zpl2",
+        string="Default Refurbished Lot/SN ZPL II Label",
+        domain=[("model_id.model", "=", "stock.lot")],
+        help=(
+            "Default lot/SN label for refurbish repairs. The product-level "
+            "refurbish label takes priority. If empty, the normal repair "
+            "lot/SN label is used as a fallback."
         ),
     )
     done_repair_lot_zpl2_copies = fields.Integer(

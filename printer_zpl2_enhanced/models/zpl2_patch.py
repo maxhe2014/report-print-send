@@ -13,6 +13,9 @@ from odoo.addons.printer_zpl2.models import zpl2
 FONT_CUSTOM = "@"
 BARCODE_QR_CODE_CUSTOM = "qr_code_custom"
 BARCODE_DATA_MATRIX = "datamatrix"
+# Context key set by the label generator, so that ``component[key]`` only
+# exposes generator-specific values while printing, never to ``read()``.
+ZPL2_GENERATION_CONTEXT = "zpl2_generation"
 
 _ORIG_FONT_FORMAT = zpl2.Zpl2._font_format
 _ORIG_BARCODE_FORMAT = zpl2.Zpl2._barcode_format

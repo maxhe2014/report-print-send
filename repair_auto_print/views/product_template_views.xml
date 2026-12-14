@@ -32,6 +32,10 @@
                             name="repair_product_zpl2_label_id"
                             options="{'no_create': True, 'no_create_edit': True}"
                         />
+                        <field
+                            name="refurbish_product_zpl2_label_id"
+                            options="{'no_create': True, 'no_create_edit': True}"
+                        />
                         <field name="repair_product_zpl2_copies" />
                         <field name="repair_product_zpl_no_print" />
                     </group>
@@ -42,6 +46,10 @@
                     >
                         <field
                             name="done_repair_lot_zpl2_label_id"
+                            options="{'no_create': True, 'no_create_edit': True}"
+                        />
+                        <field
+                            name="refurbish_lot_zpl2_label_id"
                             options="{'no_create': True, 'no_create_edit': True}"
                         />
                         <field name="done_repair_lot_zpl2_copies" />

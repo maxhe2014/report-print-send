@@ -8,6 +8,7 @@ from .zpl2_patch import (
     BARCODE_DATA_MATRIX,
     BARCODE_QR_CODE_CUSTOM,
     FONT_CUSTOM,
+    ZPL2_GENERATION_CONTEXT,
 )
 
 
@@ -77,9 +78,15 @@ class PrintingLabelZpl2Component(models.Model):
         ``component[field_name]``, so this is the only way to forward the
         custom font file name and the Data Matrix options without patching
         that AGPL code.
+
+        Both ``read`` and ``copy_data`` also access fields through
+        ``record[name]``, so the substitution is restricted to the ZPL
+        generation context. Otherwise the web client would receive
+        ``'@<file name>'`` for ``font`` (not a valid selection key) and the
+        field would be displayed blank.
         """
         value = super().__getitem__(key)
-        if len(self) != 1:
+        if not self.env.context.get(ZPL2_GENERATION_CONTEXT) or len(self) != 1:
             return value
         if key == zpl2.ARG_FONT and value == FONT_CUSTOM and self.custom_font_name:
             return f"{FONT_CUSTOM}{self.custom_font_name}"

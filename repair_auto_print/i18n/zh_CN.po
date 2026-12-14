@@ -43,6 +43,12 @@ msgstr "维修完成时自动打印维修单。"
 msgid "Custom ZPL II label for the repair order document. Used when repair_order_label_to_print is set to ZPL. If not set, the operation type does not auto-print ZPL for repair orders; use PDF instead."
 msgstr "维修单文档的自定义 ZPL II 标签。当维修单标签格式设置为 ZPL 时使用。未设置时作业类型不会自动打印 ZPL 维修单；请改用 PDF。"
 
+msgid "Default Refurbished Lot/SN ZPL II Label"
+msgstr "默认翻新批次/SN ZPL II 标签"
+
+msgid "Default Refurbished Product ZPL II Label"
+msgstr "默认翻新产品 ZPL II 标签"
+
 msgid "Default Repair Lot/SN Label Copies"
 msgstr "默认维修批次/SN 标签份数"
 
@@ -60,6 +66,12 @@ msgstr "默认维修产品标签份数"
 
 msgid "Default Repair Product ZPL II Label"
 msgstr "默认维修产品 ZPL II 标签"
+
+msgid "Default lot/SN label for refurbish repairs. The product-level refurbish label takes priority. If empty, the normal repair lot/SN label is used as a fallback."
+msgstr "翻新维修的默认批次/SN 标签。产品级翻新标签优先；留空则回退到正常维修批次/SN 标签。"
+
+msgid "Default product label for refurbish repairs. The product-level refurbish label takes priority. If empty, the normal repair product label is used as a fallback."
+msgstr "翻新维修的默认产品标签。产品级翻新标签优先；留空则回退到正常维修产品标签。"
 
 msgid "Default number of custom ZPL II lot/SN labels per repaired unit, rounded up."
 msgstr "每个维修件的自定义 ZPL II 批次/SN 标签默认份数（向上取整）。"
@@ -168,6 +180,18 @@ msgstr "维修专用产品标签，所有变体共用。留空则使用维修作
 
 msgid "Repair-specific repair-order label shared by all variants. Takes priority over the native PDF repair order report and over the repair operation type's default template. Leave empty to use the repair operation type setting."
 msgstr "维修专用维修单标签，所有变体共用。优先级高于原生 PDF 维修单报表和维修作业类型默认模板。留空则使用维修作业类型设置。"
+
+msgid "Refurbish-specific lot/SN label shared by all variants. It takes priority over the operation type's refurbish default and normal repair templates. Leave empty to use those fallback templates."
+msgstr "翻新专用批次/SN 标签，所有变体共用。优先于作业类型翻新默认模板和正常维修模板；留空则使用上述回退模板。"
+
+msgid "Refurbish-specific product label shared by all variants. It takes priority over the operation type's refurbish default and normal repair templates. Leave empty to use those fallback templates."
+msgstr "翻新产品专用标签，所有变体共用。优先于作业类型翻新默认模板和正常维修模板；留空则使用上述回退模板。"
+
+msgid "Refurbished Lot/SN ZPL II Label"
+msgstr "翻新批次/SN ZPL II 标签"
+
+msgid "Refurbished Product ZPL II Label"
+msgstr "翻新产品 ZPL II 标签"
 
 msgid "Used when the repaired product has no repair-specific lot/SN label. A custom ZPL II label takes priority over the native label format."
 msgstr "当维修产品无维修专用批次/SN 标签时使用。自定义 ZPL II 标签优先级高于原生标签格式。"

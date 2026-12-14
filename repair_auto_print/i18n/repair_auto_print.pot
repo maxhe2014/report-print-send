@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 05:10+0000\n"
-"PO-Revision-Date: 2026-12-01 05:10+0000\n"
+"POT-Creation-Date: 2026-12-12 01:04+0000\n"
+"PO-Revision-Date: 2026-12-12 01:04+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -72,6 +72,16 @@ msgid ""
 msgstr ""
 
 #. module: repair_auto_print
+#: model:ir.model.fields,field_description:repair_auto_print.field_stock_picking_type__refurbish_lot_zpl2_label_id
+msgid "Default Refurbished Lot/SN ZPL II Label"
+msgstr ""
+
+#. module: repair_auto_print
+#: model:ir.model.fields,field_description:repair_auto_print.field_stock_picking_type__refurbish_product_zpl2_label_id
+msgid "Default Refurbished Product ZPL II Label"
+msgstr ""
+
+#. module: repair_auto_print
 #: model:ir.model.fields,field_description:repair_auto_print.field_stock_picking_type__done_repair_lot_zpl2_copies
 msgid "Default Repair Lot/SN Label Copies"
 msgstr ""
@@ -102,6 +112,14 @@ msgid "Default Repair Product ZPL II Label"
 msgstr ""
 
 #. module: repair_auto_print
+#: model:ir.model.fields,help:repair_auto_print.field_stock_picking_type__refurbish_lot_zpl2_label_id
+msgid ""
+"Default lot/SN label for refurbish repairs. The product-level refurbish "
+"label takes priority. If empty, the normal repair lot/SN label is used as a "
+"fallback."
+msgstr ""
+
+#. module: repair_auto_print
 #: model:ir.model.fields,help:repair_auto_print.field_stock_picking_type__done_repair_lot_zpl2_copies
 msgid ""
 "Default number of custom ZPL II lot/SN labels per repaired unit, rounded up."
@@ -117,6 +135,14 @@ msgstr ""
 msgid ""
 "Default number of custom ZPL II repair order labels per repair order. 0 = "
 "use default 1."
+msgstr ""
+
+#. module: repair_auto_print
+#: model:ir.model.fields,help:repair_auto_print.field_stock_picking_type__refurbish_product_zpl2_label_id
+msgid ""
+"Default product label for refurbish repairs. The product-level refurbish "
+"label takes priority. If empty, the normal repair product label is used as a"
+" fallback."
 msgstr ""
 
 #. module: repair_auto_print
@@ -237,6 +263,36 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:repair_auto_print.view_picking_type_form_repair_auto_print
 #: model_terms:ir.ui.view,arch_db:repair_auto_print.view_product_template_form_repair_auto_print
 msgid "Product Labels"
+msgstr ""
+
+#. module: repair_auto_print
+#: model:ir.model.fields,help:repair_auto_print.field_product_product__refurbish_lot_zpl2_label_id
+#: model:ir.model.fields,help:repair_auto_print.field_product_template__refurbish_lot_zpl2_label_id
+msgid ""
+"Refurbish-specific lot/SN label shared by all variants. It takes priority "
+"over the operation type's refurbish default and normal repair templates. "
+"Leave empty to use those fallback templates."
+msgstr ""
+
+#. module: repair_auto_print
+#: model:ir.model.fields,help:repair_auto_print.field_product_product__refurbish_product_zpl2_label_id
+#: model:ir.model.fields,help:repair_auto_print.field_product_template__refurbish_product_zpl2_label_id
+msgid ""
+"Refurbish-specific product label shared by all variants. It takes priority "
+"over the operation type's refurbish default and normal repair templates. "
+"Leave empty to use those fallback templates."
+msgstr ""
+
+#. module: repair_auto_print
+#: model:ir.model.fields,field_description:repair_auto_print.field_product_product__refurbish_lot_zpl2_label_id
+#: model:ir.model.fields,field_description:repair_auto_print.field_product_template__refurbish_lot_zpl2_label_id
+msgid "Refurbished Lot/SN ZPL II Label"
+msgstr ""
+
+#. module: repair_auto_print
+#: model:ir.model.fields,field_description:repair_auto_print.field_product_product__refurbish_product_zpl2_label_id
+#: model:ir.model.fields,field_description:repair_auto_print.field_product_template__refurbish_product_zpl2_label_id
+msgid "Refurbished Product ZPL II Label"
 msgstr ""
 
 #. module: repair_auto_print

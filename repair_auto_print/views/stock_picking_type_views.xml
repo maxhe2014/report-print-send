@@ -59,8 +59,13 @@
                                 options="{'no_create': True, 'no_create_edit': True}"
                             />
                             <field
+                                name="refurbish_product_zpl2_label_id"
+                                invisible="not auto_print_done_repair_product_labels"
+                                options="{'no_create': True, 'no_create_edit': True}"
+                            />
+                            <field
                                 name="repair_product_zpl2_copies"
-                                invisible="not auto_print_done_repair_product_labels or not repair_product_zpl2_label_id"
+                                invisible="not auto_print_done_repair_product_labels or (not repair_product_zpl2_label_id and not refurbish_product_zpl2_label_id)"
                             />
                             <field
                                 name="auto_print_done_repair_lot"
@@ -69,6 +74,12 @@
                             />
                             <field
                                 name="done_repair_lot_zpl2_label_id"
+                                invisible="not auto_print_done_repair_lot"
+                                groups="stock.group_production_lot"
+                                options="{'no_create': True, 'no_create_edit': True}"
+                            />
+                            <field
+                                name="refurbish_lot_zpl2_label_id"
                                 invisible="not auto_print_done_repair_lot"
                                 groups="stock.group_production_lot"
                                 options="{'no_create': True, 'no_create_edit': True}"

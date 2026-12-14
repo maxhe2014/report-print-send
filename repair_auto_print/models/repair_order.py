@@ -24,6 +24,16 @@ class RepairOrder(models.Model):
             "params": {"reports": report_actions},
         }
 
+    def _get_done_zpl2_product(self):
+        """Return the product whose data is printed on completion labels."""
+        self.ensure_one()
+        return self.refurbish_product_id if self.to_refurbish else self.product_id
+
+    def _get_done_zpl2_lot(self):
+        """Return the lot whose data is printed on completion labels."""
+        self.ensure_one()
+        return self.refurbish_lot_id if self.to_refurbish else self.lot_id
+
     def _resolve_done_zpl2_label(self, label_type):
         """Return the effective repair label and copies for one repair."""
         self.ensure_one()
@@ -38,7 +48,18 @@ class RepairOrder(models.Model):
         )
         if product_template[no_print_field]:
             return False, 0
-        label = product_template[label_field] or self.picking_type_id[label_field]
+        label = False
+        if self.to_refurbish:
+            refurbish_label_field = (
+                "refurbish_product_zpl2_label_id"
+                if label_type == "product"
+                else "refurbish_lot_zpl2_label_id"
+            )
+            label = (
+                product_template[refurbish_label_field]
+                or self.picking_type_id[refurbish_label_field]
+            )
+        label = label or product_template[label_field] or self.picking_type_id[label_field]
         product_copies = product_template[copies_field]
         copies = (
             product_copies
@@ -51,13 +72,14 @@ class RepairOrder(models.Model):
         """Map a repair label template to the record it must receive."""
         self.ensure_one()
         if label_type == "product":
+            product = self._get_done_zpl2_product()
             records = {
                 "repair.order": self,
-                "product.product": self.product_id,
-                "product.template": self.product_id.product_tmpl_id,
+                "product.product": product,
+                "product.template": product.product_tmpl_id,
             }
         else:
-            records = {"stock.lot": self.lot_id}
+            records = {"stock.lot": self._get_done_zpl2_lot()}
         model_name = label.model_id.model
         record = records.get(model_name)
         if not record or record._name != model_name:
@@ -218,7 +240,7 @@ class RepairOrder(models.Model):
             if (
                 self.env.user.has_group("stock.group_production_lot")
                 and repair.picking_type_id.auto_print_done_repair_lot
-                and repair.lot_id
+                and repair._get_done_zpl2_lot()
             ):
                 label, copies = repair._resolve_done_zpl2_label("lot")
                 if label:

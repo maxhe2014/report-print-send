@@ -63,6 +63,12 @@ class TestRepairAutoPrint(TransactionCase):
         cls.lot_override_label = cls._create_zpl2_label(
             "Lot Override Label", "stock.lot"
         )
+        cls.refurbish_product_label = cls._create_zpl2_label(
+            "Refurbish Product Label", "product.product"
+        )
+        cls.refurbish_lot_label = cls._create_zpl2_label(
+            "Refurbish Lot Label", "stock.lot"
+        )
         cls.env.user.groups_id |= cls.env.ref("stock.group_production_lot")
 
     def setUp(self):
@@ -75,16 +81,20 @@ class TestRepairAutoPrint(TransactionCase):
                 "auto_print_done_repair_lot": False,
                 "done_repair_lot_label_to_print": "pdf",
                 "repair_product_zpl2_label_id": False,
+                "refurbish_product_zpl2_label_id": False,
                 "repair_product_zpl2_copies": 1,
                 "done_repair_lot_zpl2_label_id": False,
+                "refurbish_lot_zpl2_label_id": False,
                 "done_repair_lot_zpl2_copies": 1,
             }
         )
         self.product_templates.write(
             {
                 "repair_product_zpl2_label_id": False,
+                "refurbish_product_zpl2_label_id": False,
                 "repair_product_zpl2_copies": 0,
                 "done_repair_lot_zpl2_label_id": False,
+                "refurbish_lot_zpl2_label_id": False,
                 "done_repair_lot_zpl2_copies": 0,
             }
         )
@@ -117,17 +127,24 @@ class TestRepairAutoPrint(TransactionCase):
             }
         )
 
-    def _create_repair(self, product=None, lot=None, quantity=1):
+    def _create_repair(self, product=None, lot=None, quantity=1, refurbish=False):
         product = product or self.product_serial
-        return self.env["repair.order"].create(
-            {
-                "product_id": product.id,
-                "product_uom": product.uom_id.id,
-                "product_qty": quantity,
-                "lot_id": lot.id if lot else False,
-                "picking_type_id": self.picking_type.id,
-            }
-        )
+        values = {
+            "product_id": product.id,
+            "product_uom": product.uom_id.id,
+            "product_qty": quantity,
+            "lot_id": lot.id if lot else False,
+            "picking_type_id": self.picking_type.id,
+        }
+        if refurbish:
+            values.update(
+                {
+                    "to_refurbish": True,
+                    "refurbish_product_id": self.product_lot.id,
+                    "refurbish_lot_id": self.quantity_lot.id,
+                }
+            )
+        return self.env["repair.order"].create(values)
 
     @contextmanager
     def _mock_zpl_print(self):
@@ -221,7 +238,7 @@ class TestRepairAutoPrint(TransactionCase):
             {self.product_serial.id: 1},
         )
 
-    def test_zpl_report_actions(self):
+    def test_native_label_fallback_without_custom_zpl(self):
         self.picking_type.write(
             {
                 "auto_print_done_repair_product_labels": True,
@@ -234,7 +251,10 @@ class TestRepairAutoPrint(TransactionCase):
         actions = repair._get_autoprint_done_report_actions()
         self.assertEqual(
             [action["report_name"] for action in actions],
-            ["stock.label_product_product_view", "stock.label_lot_template_view"],
+            [
+                "product.report_producttemplatelabel4x12noprice",
+                "stock.report_lot_label",
+            ],
         )
 
     def test_lot_label_is_skipped_without_lot(self):
@@ -345,7 +365,7 @@ class TestRepairAutoPrint(TransactionCase):
         repair = self._create_repair(quantity=4.2)
         with self._mock_zpl_print() as (generate_mock, _print_mock):
             self.assertEqual(repair._get_autoprint_done_report_actions(), [])
-        self.assertEqual(generate_mock.call_count, 3)
+        self.assertEqual(generate_mock.call_count, 15)
 
     def test_product_copy_override(self):
         self.picking_type.write(
@@ -359,7 +379,7 @@ class TestRepairAutoPrint(TransactionCase):
         repair = self._create_repair(quantity=4.2)
         with self._mock_zpl_print() as (generate_mock, _print_mock):
             repair._get_autoprint_done_report_actions()
-        self.assertEqual(generate_mock.call_count, 2)
+        self.assertEqual(generate_mock.call_count, 10)
 
     def test_product_variants_share_repair_configuration(self):
         attribute = self.env["product.attribute"].create({"name": "Repair Size"})
@@ -463,6 +483,172 @@ class TestRepairAutoPrint(TransactionCase):
             self.assertEqual(repair._get_autoprint_done_report_actions(), [])
         generate_mock.assert_not_called()
         print_mock.assert_not_called()
+
+    def test_normal_repair_ignores_refurbish_labels(self):
+        self.picking_type.write(
+            {
+                "auto_print_done_repair_product_labels": True,
+                "repair_product_zpl2_label_id": self.label_on_product.id,
+                "refurbish_product_zpl2_label_id": self.refurbish_product_label.id,
+                "auto_print_done_repair_lot": True,
+                "done_repair_lot_zpl2_label_id": self.lot_label.id,
+                "refurbish_lot_zpl2_label_id": self.refurbish_lot_label.id,
+            }
+        )
+        repair = self._create_repair(lot=self.lot)
+        with self._mock_zpl_print() as (generate_mock, _print_mock):
+            actions = repair._get_autoprint_done_report_actions()
+        self.assertEqual(actions, [])
+        self.assertEqual(
+            [call.args for call in generate_mock.call_args_list],
+            [
+                (self.label_on_product, self.product_serial),
+                (self.lot_label, self.lot),
+            ],
+        )
+
+    def test_refurbish_uses_operation_type_labels_and_records(self):
+        self.picking_type.write(
+            {
+                "auto_print_done_repair_product_labels": True,
+                "repair_product_zpl2_label_id": self.label_on_product.id,
+                "refurbish_product_zpl2_label_id": self.refurbish_product_label.id,
+                "auto_print_done_repair_lot": True,
+                "done_repair_lot_zpl2_label_id": self.lot_label.id,
+                "refurbish_lot_zpl2_label_id": self.refurbish_lot_label.id,
+            }
+        )
+        repair = self._create_repair(refurbish=True)
+        self.assertFalse(repair.lot_id)
+        with self._mock_zpl_print() as (generate_mock, _print_mock):
+            actions = repair._get_autoprint_done_report_actions()
+        self.assertEqual(actions, [])
+        self.assertEqual(
+            [call.args for call in generate_mock.call_args_list],
+            [
+                (self.refurbish_product_label, self.product_lot),
+                (self.refurbish_lot_label, self.quantity_lot),
+            ],
+        )
+
+    def test_refurbish_product_labels_override_operation_type(self):
+        self.picking_type.write(
+            {
+                "auto_print_done_repair_product_labels": True,
+                "refurbish_product_zpl2_label_id": self.refurbish_product_label.id,
+                "auto_print_done_repair_lot": True,
+                "refurbish_lot_zpl2_label_id": self.refurbish_lot_label.id,
+            }
+        )
+        self.product_serial.product_tmpl_id.write(
+            {
+                "refurbish_product_zpl2_label_id": self.product_override_label.id,
+                "refurbish_lot_zpl2_label_id": self.lot_override_label.id,
+            }
+        )
+        repair = self._create_repair(lot=self.lot, refurbish=True)
+        with self._mock_zpl_print() as (generate_mock, _print_mock):
+            actions = repair._get_autoprint_done_report_actions()
+        self.assertEqual(actions, [])
+        self.assertEqual(
+            [call.args for call in generate_mock.call_args_list],
+            [
+                (self.product_override_label, self.product_lot.product_tmpl_id),
+                (self.lot_override_label, self.quantity_lot),
+            ],
+        )
+
+    def test_refurbish_normal_label_fallback_uses_refurbished_records(self):
+        self.picking_type.write(
+            {
+                "auto_print_done_repair_product_labels": True,
+                "repair_product_zpl2_label_id": self.label_on_product.id,
+                "auto_print_done_repair_lot": True,
+                "done_repair_lot_zpl2_label_id": self.lot_label.id,
+            }
+        )
+        repair = self._create_repair(lot=self.lot, refurbish=True)
+        with self._mock_zpl_print() as (generate_mock, _print_mock):
+            actions = repair._get_autoprint_done_report_actions()
+        self.assertEqual(actions, [])
+        self.assertEqual(
+            [call.args for call in generate_mock.call_args_list],
+            [
+                (self.label_on_product, self.product_lot),
+                (self.lot_label, self.quantity_lot),
+            ],
+        )
+
+    def test_refurbish_product_and_lot_labels_resolve_independently(self):
+        self.picking_type.write(
+            {
+                "auto_print_done_repair_product_labels": True,
+                "repair_product_zpl2_label_id": self.label_on_product.id,
+                "auto_print_done_repair_lot": True,
+                "refurbish_lot_zpl2_label_id": self.refurbish_lot_label.id,
+            }
+        )
+        repair = self._create_repair(lot=self.lot, refurbish=True)
+        with self._mock_zpl_print() as (generate_mock, _print_mock):
+            repair._get_autoprint_done_report_actions()
+        self.assertEqual(
+            [call.args for call in generate_mock.call_args_list],
+            [
+                (self.label_on_product, self.product_lot),
+                (self.refurbish_lot_label, self.quantity_lot),
+            ],
+        )
+
+    def test_mixed_normal_and_refurbish_repairs_resolve_independently(self):
+        self.picking_type.write(
+            {
+                "auto_print_done_repair_product_labels": True,
+                "repair_product_zpl2_label_id": self.label_on_product.id,
+                "refurbish_product_zpl2_label_id": self.refurbish_product_label.id,
+            }
+        )
+        repairs = self._create_repair() + self._create_repair(refurbish=True)
+        with self._mock_zpl_print() as (generate_mock, _print_mock):
+            actions = repairs._get_autoprint_done_report_actions()
+        self.assertEqual(actions, [])
+        self.assertEqual(
+            [call.args for call in generate_mock.call_args_list],
+            [
+                (self.label_on_product, self.product_serial),
+                (self.refurbish_product_label, self.product_lot),
+            ],
+        )
+
+    def test_refurbish_uses_existing_copy_overrides(self):
+        self.picking_type.write(
+            {
+                "auto_print_done_repair_product_labels": True,
+                "refurbish_product_zpl2_label_id": self.refurbish_product_label.id,
+                "repair_product_zpl2_copies": 3,
+            }
+        )
+        self.product_serial.product_tmpl_id.repair_product_zpl2_copies = 2
+        repair = self._create_repair(refurbish=True)
+        with self._mock_zpl_print() as (generate_mock, print_mock):
+            actions = repair._get_autoprint_done_report_actions()
+        self.assertEqual(actions, [])
+        self.assertEqual(generate_mock.call_count, 2)
+        print_mock.assert_called_once_with(
+            self.printer,
+            report=None,
+            content=b"^XA^XZ" * 2,
+            doc_format="raw",
+        )
+
+    def test_same_product_normal_repair_has_no_refurbish_move(self):
+        repair = self._create_repair(product=self.product_no_tracking)
+        repair.refurbish_product_id = self.product_no_tracking
+        repair.action_repair_start()
+        result = repair.action_repair_end()
+        self.assertIs(result, True)
+        self.assertEqual(repair.state, "done")
+        self.assertFalse(repair.to_refurbish)
+        self.assertFalse(repair.refurbish_move_id)
 
     def test_printer_priority(self):
         label_printer = self._create_printer("Repair Label Printer")
