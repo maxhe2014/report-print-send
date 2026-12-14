@@ -1,24 +1,20 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# * base_report_to_printer
+# 	* base_report_to_printer
 #
-# Translators:
-# OCA Transbot <transbot@odoo-community.org>, 2017
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 11.0\n"
+"Project-Id-Version: Odoo Server 17.0+e-20260523\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2017-12-19 03:38+0000\n"
-"PO-Revision-Date: 2024-06-14 03:25+0000\n"
-"Last-Translator: xtanuiha <feihu.zhang@live.com>\n"
-"Language-Team: Chinese (China) (https://www.transifex.com/oca/teams/23907/"
-"zh_CN/)\n"
+"POT-Creation-Date: 2026-12-14 05:27+0000\n"
+"PO-Revision-Date: 2026-12-14 13:40+0800\n"
+"Last-Translator: \n"
+"Language-Team: Chinese (China)\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: \n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 4.17\n"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state__aborted
@@ -86,12 +82,12 @@ msgstr "可用"
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_printer__backend
 msgid "Backend"
-msgstr ""
+msgstr "后端"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__job-transforming
 msgid "Being transformed into a different format"
-msgstr "正在转换成不同的格式"
+msgstr "正在转换成其他格式"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__cups-filter-crashed
@@ -106,7 +102,7 @@ msgstr "此作业的 CUPS ID。"
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__job-restartable
 msgid "Can be restarted"
-msgstr "可重启"
+msgstr "可重新启动"
 
 #. module: base_report_to_printer
 #: model_terms:ir.ui.view,arch_db:base_report_to_printer.printer_update_wizard
@@ -128,7 +124,7 @@ msgstr "已取消"
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__job-canceled-at-device
 msgid "Cancelled at the device"
-msgstr "在设备上已取消"
+msgstr "已在设备上取消"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__job-canceled-by-operator
@@ -143,7 +139,7 @@ msgstr "被用户取消"
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__processing-to-stop-point
 msgid "Cancelled, but printing already processed pages"
-msgstr "已取消，但正在打印已处理的页面"
+msgstr "已取消，但仍在打印已处理过的页面"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state__completed
@@ -158,17 +154,17 @@ msgstr "成功完成"
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__job-completed-with-errors
 msgid "Completed with some errors"
-msgstr "已完成，但有错误"
+msgstr "已完成，但存在错误"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__job-completed-with-warnings
 msgid "Completed with some warnings"
-msgstr "已完成，但有警告"
+msgstr "已完成，但存在警告"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_job__time_at_completed
 msgid "Completion Date"
-msgstr ""
+msgstr "完成日期"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__unsupported-compression
@@ -178,14 +174,7 @@ msgstr "使用未知算法压缩"
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_wizard_print_attachment_line__copies
 msgid "Copies"
-msgstr "副本"
-
-#. module: base_report_to_printer
-#. odoo-javascript
-#: code:addons/base_report_to_printer/static/src/js/qweb_action_manager.esm.js:0
-#, python-format
-msgid "Could not sent to printer!"
-msgstr "无法发送至打印机！"
+msgstr "份数"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_action__create_uid
@@ -218,12 +207,12 @@ msgstr "创建时间"
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_job__time_at_creation
 msgid "Creation Date"
-msgstr ""
+msgstr "创建日期"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_printer__backend__cups
 msgid "Cups"
-msgstr ""
+msgstr "Cups"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,help:base_report_to_printer.field_printing_job__job_state
@@ -233,17 +222,17 @@ msgstr "作业的当前状态。"
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__job-interpreting
 msgid "Currently being interpreted"
-msgstr "正在解释中"
+msgstr "正在解析中"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__job-outgoing
 msgid "Currently being sent to the printer"
-msgstr "正在发送至打印机"
+msgstr "正在发送到打印机"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__job-hold-until-specified
 msgid "Currently held"
-msgstr "当前保留"
+msgstr "当前已暂挂"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__job-printing
@@ -258,7 +247,7 @@ msgstr "此作业的完成日期和时间。"
 #. module: base_report_to_printer
 #: model:ir.model.fields,help:base_report_to_printer.field_printing_job__time_at_creation
 msgid "Date and time of creation of this job."
-msgstr ""
+msgstr "此作业的创建日期和时间。"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,help:base_report_to_printer.field_printing_job__time_at_processing
@@ -284,7 +273,7 @@ msgstr "默认打印机"
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_res_users__printer_output_tray_id
 msgid "Default Printer Output Bin"
-msgstr ""
+msgstr "默认打印机出纸槽"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_res_users__printer_input_tray_id
@@ -323,7 +312,7 @@ msgstr "加密策略"
 #. module: base_report_to_printer
 #: model:ir.model.fields,help:base_report_to_printer.field_printing_server__encryption_policy
 msgid "Encryption Policy to connect to the server. Empty by default."
-msgstr "连接到服务器的加密策略。默认为空。"
+msgstr "连接服务器时使用的加密策略。默认为空。"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_printer__status__error
@@ -333,23 +322,12 @@ msgstr "错误"
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__compression-error
 msgid "Error in the compressed data"
-msgstr "压缩数据中的错误"
+msgstr "压缩数据中存在错误"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__document-format-error
 msgid "Error in the document"
-msgstr "文档中的错误"
-
-#. module: base_report_to_printer
-#. odoo-python
-#: code:addons/base_report_to_printer/models/printing_server.py:0
-#, python-format
-msgid ""
-"Failed to connect to the CUPS server on %(address)s:%(port)s. Check that the "
-"CUPS server is running and that you can reach it from the Odoo server."
-msgstr ""
-"无法连接到位于 %(address)s:%(port)s 的 CUPS 服务器。检查 CUPS 服务器是否正在"
-"运行，并确认您可以从 Odoo 服务器访问它。"
+msgstr "文档中存在错误"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__job-incoming
@@ -359,20 +337,7 @@ msgstr "文件正在接收中"
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__submission-interrupted
 msgid "Files were not received in full"
-msgstr "文件未完全接收"
-
-#. module: base_report_to_printer
-#. odoo-python
-#: code:addons/base_report_to_printer/wizards/print_attachment_report.py:0
-#, python-format
-msgid ""
-"Following attachments could not be printed:\n"
-"\n"
-"%s"
-msgstr ""
-"以下附件无法打印：\n"
-"\n"
-"%s"
+msgstr "文件未完整接收"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_server__encryption_policy__3
@@ -397,7 +362,7 @@ msgstr "HTTP_ENCRYPT_REQUIRED"
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__service-off-line
 msgid "Held because the printer is offline"
-msgstr "由于打印机离线而被保留"
+msgstr "因打印机离线而暂挂"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_action__id
@@ -421,14 +386,7 @@ msgstr "服务器的 IP 地址或主机名"
 #. module: base_report_to_printer
 #: model:ir.model.fields,help:base_report_to_printer.field_printing_server__active
 msgid "If checked, this server is useable."
-msgstr "如果勾选，此服务器可用。"
-
-#. module: base_report_to_printer
-#. odoo-javascript
-#: code:addons/base_report_to_printer/static/src/js/qweb_action_manager.esm.js:0
-#, python-format
-msgid "Issue on"
-msgstr ""
+msgstr "勾选后此服务器可用。"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_job__job_id_cups
@@ -449,7 +407,7 @@ msgstr "作业"
 #. module: base_report_to_printer
 #: model:ir.model.fields,help:base_report_to_printer.field_printing_printer__job_ids
 msgid "Jobs printed on this printer."
-msgstr "在此打印机上打印的作业。"
+msgstr "此打印机上打印过的作业。"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_action__write_uid
@@ -477,12 +435,12 @@ msgstr "最后更新者"
 #: model:ir.model.fields,field_description:base_report_to_printer.field_wizard_print_attachment__write_date
 #: model:ir.model.fields,field_description:base_report_to_printer.field_wizard_print_attachment_line__write_date
 msgid "Last Updated on"
-msgstr "上次更新日期"
+msgstr "最后更新时间"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,help:base_report_to_printer.field_printing_server__printer_ids
 msgid "List of printers available on this server."
-msgstr "在此服务器上可用的打印机列表。"
+msgstr "此服务器上可用的打印机列表。"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_printer__location
@@ -492,18 +450,18 @@ msgstr "位置"
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_job__job_media_progress
 msgid "Media Progress"
-msgstr "媒体进度"
+msgstr "介质进度"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_printer__model
 msgid "Model"
-msgstr "模型"
+msgstr "型号"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_printer__multi_thread
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_server__multi_thread
 msgid "Multi Thread"
-msgstr ""
+msgstr "多线程"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_action__name
@@ -524,14 +482,7 @@ msgstr "服务器名称。"
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__job-data-insufficient
 msgid "No data has been received"
-msgstr "没有接收到数据"
-
-#. module: base_report_to_printer
-#. odoo-python
-#: code:addons/base_report_to_printer/models/ir_actions_report.py:0
-#, python-format
-msgid "No printer configured to print this report."
-msgstr "没有配置打印机来打印此报告。"
+msgstr "未接收到任何数据"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__none
@@ -547,12 +498,17 @@ msgstr "确定"
 #: model:ir.model.fields,field_description:base_report_to_printer.field_ir_actions_report__printer_output_tray_id
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_report_xml_action__printer_output_tray_id
 msgid "Output Bin"
-msgstr ""
+msgstr "出纸槽"
+
+#. module: base_report_to_printer
+#: model_terms:ir.ui.view,arch_db:base_report_to_printer.printing_printer_view_form
+msgid "Output Trays"
+msgstr "输出托盘"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_printer__output_tray_ids
 msgid "Output trays"
-msgstr ""
+msgstr "输出托盘"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_ir_actions_report__printer_input_tray_id
@@ -562,6 +518,7 @@ msgstr "纸张来源"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_printer__input_tray_ids
+#: model_terms:ir.ui.view,arch_db:base_report_to_printer.printing_printer_view_form
 msgid "Paper Sources"
 msgstr "纸张来源"
 
@@ -573,7 +530,7 @@ msgstr "密码"
 #. module: base_report_to_printer
 #: model:ir.model.fields,help:base_report_to_printer.field_printing_server__password
 msgid "Password to connect to the server. Empty by default."
-msgstr "连接到服务器的密码。默认为空。"
+msgstr "连接服务器的密码。默认为空。"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state__pending
@@ -583,7 +540,7 @@ msgstr "待处理"
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state__pending_held
 msgid "Pending Held"
-msgstr "待处理保留"
+msgstr "待处理（已暂挂）"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,help:base_report_to_printer.field_printing_job__job_media_progress
@@ -601,11 +558,8 @@ msgid "Port of the server."
 msgstr "服务器的端口。"
 
 #. module: base_report_to_printer
-#. odoo-javascript
-#: code:addons/base_report_to_printer/static/src/js/qweb_action_manager.esm.js:0
 #: model_terms:ir.ui.view,arch_db:base_report_to_printer.act_report_xml_view
 #: model_terms:ir.ui.view,arch_db:base_report_to_printer.wizard_print_attachment_form
-#, python-format
 msgid "Print"
 msgstr "打印"
 
@@ -617,7 +571,7 @@ msgstr "打印附件"
 #. module: base_report_to_printer
 #: model:ir.model,name:base_report_to_printer.model_wizard_print_attachment_line
 msgid "Print Attachment line"
-msgstr "打印附件行"
+msgstr "打印附件明细"
 
 #. module: base_report_to_printer
 #: model:ir.actions.act_window,name:base_report_to_printer.action_wizard_print_attachment
@@ -654,12 +608,12 @@ msgstr "打印机托盘"
 #. module: base_report_to_printer
 #: model:ir.model,name:base_report_to_printer.model_printing_tray_input
 msgid "Printer Tray Input"
-msgstr ""
+msgstr "打印机进纸托盘"
 
 #. module: base_report_to_printer
 #: model:ir.model,name:base_report_to_printer.model_printing_tray_output
 msgid "Printer Tray Output"
-msgstr ""
+msgstr "打印机出纸托盘"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__printer-stopped
@@ -669,7 +623,7 @@ msgstr "打印机已停止"
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__job-queued-for-marker
 msgid "Printer needs ink/marker/toner"
-msgstr "打印机需要墨水/标签/碳粉"
+msgstr "打印机需要墨水/标记/碳粉"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__printer-stopped-partly
@@ -733,7 +687,7 @@ msgstr "打印机更新向导"
 #. module: base_report_to_printer
 #: model:ir.model,name:base_report_to_printer.model_printing_report_xml_action
 msgid "Printing Report Printing Actions"
-msgstr "报告打印操作"
+msgstr "报表打印操作"
 
 #. module: base_report_to_printer
 #: model:ir.model,name:base_report_to_printer.model_printing_server
@@ -748,7 +702,7 @@ msgstr "处理中"
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_job__time_at_processing
 msgid "Processing Date"
-msgstr ""
+msgstr "处理日期"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state__processing_stopped
@@ -758,12 +712,12 @@ msgstr "处理已停止"
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__queued-in-device
 msgid "Queued at the output device"
-msgstr "在输出设备上排队"
+msgstr "已在输出设备上排队"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__job-queued
 msgid "Queued for printing"
-msgstr "排队等待打印"
+msgstr "已排队等待打印"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,help:base_report_to_printer.field_printing_job__job_state_reason
@@ -773,17 +727,17 @@ msgstr "当前作业状态的原因。"
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_report_xml_action__report_id
 msgid "Report"
-msgstr "报告"
+msgstr "报表"
 
 #. module: base_report_to_printer
 #: model:ir.model,name:base_report_to_printer.model_ir_actions_report
 msgid "Report Action"
-msgstr "报告动作"
+msgstr "报表动作"
 
 #. module: base_report_to_printer
 #: model:ir.ui.menu,name:base_report_to_printer.printing_report_xml_action_menu
 msgid "Reports"
-msgstr "报告"
+msgstr "报表"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_wizard_print_attachment_line__record_name
@@ -793,7 +747,7 @@ msgstr "资源名称"
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__resources-are-not-ready
 msgid "Resources not available to print the job"
-msgstr "打印作业所需的资源不可用"
+msgstr "打印该作业所需的资源不可用"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_job__server_id
@@ -804,14 +758,7 @@ msgstr "服务器"
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_printer__status__server-error
 msgid "Server Error"
-msgstr "服务端错误"
-
-#. module: base_report_to_printer
-#. odoo-python
-#: code:addons/base_report_to_printer/models/printing_printer.py:0
-#, python-format
-msgid "Server is required for printers using the Cups backend."
-msgstr ""
+msgstr "服务器错误"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,help:base_report_to_printer.field_printing_printer__server_id
@@ -821,7 +768,7 @@ msgstr "用于访问此打印机的服务器。"
 #. module: base_report_to_printer
 #: model:ir.model.fields,help:base_report_to_printer.field_printing_job__server_id
 msgid "Server which hosts this job."
-msgstr "托管此作业的服务器。"
+msgstr "承载此作业的服务器。"
 
 #. module: base_report_to_printer
 #: model:ir.actions.act_window,name:base_report_to_printer.printing_server_action
@@ -843,7 +790,7 @@ msgstr "显示打印机"
 #. module: base_report_to_printer
 #: model_terms:ir.ui.view,arch_db:base_report_to_printer.act_report_xml_view
 msgid "Specific actions per user"
-msgstr "每个用户的特定动作"
+msgstr "按用户配置的具体动作"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_job__job_state
@@ -866,13 +813,6 @@ msgid "Status Message"
 msgstr "状态消息"
 
 #. module: base_report_to_printer
-#. odoo-javascript
-#: code:addons/base_report_to_printer/static/src/js/qweb_action_manager.esm.js:0
-#, python-format
-msgid "Successfully sent to printer!"
-msgstr "成功发送至打印机！"
-
-#. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_printer__system_name
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_tray__system_name
 #: model:ir.model.fields,field_description:base_report_to_printer.field_printing_tray_input__system_name
@@ -883,37 +823,22 @@ msgstr "系统名称"
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state_reason__document-access-error
 msgid "The URI cannot be accessed"
-msgstr "无法访问此URI"
+msgstr "无法访问该 URI"
 
 #. module: base_report_to_printer
 #: model:ir.model.constraint,message:base_report_to_printer.constraint_printing_job_job_id_cups_unique
 msgid "The id of the job must be unique per server !"
-msgstr "每个服务器的作业 ID 必须是唯一的！"
-
-#. module: base_report_to_printer
-#. odoo-javascript
-#: code:addons/base_report_to_printer/static/src/js/qweb_action_manager.esm.js:0
-#, python-format
-msgid "The report"
-msgstr ""
+msgstr "作业 ID 必须在其所属服务器内唯一！"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,help:base_report_to_printer.field_ir_actions_report__printing_action_ids
 msgid "This field allows configuring action and printer on a per user basis"
-msgstr "此字段允许基于每个用户配置操作和打印机"
+msgstr "此字段允许按用户配置操作和打印机"
 
 #. module: base_report_to_printer
 #: model_terms:ir.ui.view,arch_db:base_report_to_printer.printer_update_wizard
-msgid ""
-"This process will create all missing printers from the current CUPS server.\""
-msgstr "此过程将从当前 CUPS 服务器创建所有缺失的打印机。"
-
-#. module: base_report_to_printer
-#. odoo-python
-#: code:addons/base_report_to_printer/models/ir_actions_report.py:0
-#, python-format
-msgid "This report type (%s) is not supported by direct printing!"
-msgstr "直接打印不支持此报告类型 (%s)！"
+msgid "This process will create all missing printers from the current CUPS server.\""
+msgstr "此过程将从当前 CUPS 服务器创建所有缺失的打印机。\""
 
 #. module: base_report_to_printer
 #: model_terms:ir.ui.view,arch_db:base_report_to_printer.printing_printer_view_form
@@ -938,13 +863,13 @@ msgstr "不可用"
 #. module: base_report_to_printer
 #: model:ir.model.fields,help:base_report_to_printer.field_printing_job__active
 msgid "Unchecked if the job is purged from CUPS."
-msgstr ""
+msgstr "作业已从 CUPS 清除时取消勾选。"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_job__job_state__unknown
 #: model:ir.model.fields.selection,name:base_report_to_printer.selection__printing_printer__status__unknown
 msgid "Unknown"
-msgstr "未知的"
+msgstr "未知"
 
 #. module: base_report_to_printer
 #: model_terms:ir.ui.view,arch_db:base_report_to_printer.printing_printer_view_form
@@ -969,7 +894,7 @@ msgstr "更新打印机"
 #. module: base_report_to_printer
 #: model:ir.actions.server,name:base_report_to_printer.ir_cron_update_printers_ir_actions_server
 msgid "Update Printers Jobs"
-msgstr "更新打印机的作业"
+msgstr "更新打印机作业"
 
 #. module: base_report_to_printer
 #: model:ir.actions.act_window,name:base_report_to_printer.action_printer_update_wizard
@@ -988,38 +913,9 @@ msgstr "用户"
 #. module: base_report_to_printer
 #: model:ir.model.fields,help:base_report_to_printer.field_printing_server__user
 msgid "User name to connect to the server. Empty by default."
-msgstr "连接到服务器的用户名。默认为空。"
+msgstr "连接服务器的用户名。默认为空。"
 
 #. module: base_report_to_printer
 #: model:ir.model.fields,field_description:base_report_to_printer.field_wizard_print_attachment_line__wizard_id
 msgid "Wizard"
 msgstr "向导"
-
-#. module: base_report_to_printer
-#. odoo-javascript
-#: code:addons/base_report_to_printer/static/src/js/qweb_action_manager.esm.js:0
-#, python-format
-msgid "couldn't be printed. Click on the button below to download it"
-msgstr ""
-
-#. module: base_report_to_printer
-#. odoo-python
-#: code:addons/base_report_to_printer/wizards/print_attachment_report.py:0
-#, python-format
-msgid "{name} ({copies} copies)"
-msgstr "{name} ({copies} 副本)"
-
-#~ msgid "Date and time of creation for this job."
-#~ msgstr "此作业的创建日期和时间。"
-
-#~ msgid "Time At Completed"
-#~ msgstr "完成时间"
-
-#~ msgid "Time At Creation"
-#~ msgstr "创建时间"
-
-#~ msgid "Time At Processing"
-#~ msgstr "处理时间"
-
-#~ msgid "Unchecked if the job is purged from cups."
-#~ msgstr "未勾选表示作业已从CUPS中清除。"
