@@ -12,6 +12,14 @@
             <xpath expr="//sheet/group/field[@name='width']" position="after">
                 <field name="darkness" />
             </xpath>
+            <xpath expr="//button[@name='print_test_label']" position="after">
+                <button
+                    name="action_qr_debug"
+                    type="object"
+                    string="QR Verify"
+                    help="Check the encoded data, the version, the error correction level and the mask of the QR code."
+                />
+            </xpath>
             <!-- Component level options: the selectors are restricted to the
                  embedded component form, otherwise the outer "Components" page
                  would match first and reference a field it does not own. -->
@@ -47,6 +55,23 @@
                 <attribute
                     name="invisible"
                 >component_type in ('text', 'rectangle', 'diagonal', 'circle', 'sublabel', 'graphic', 'qr_code', 'qr_code_custom', 'zpl2_raw')</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='component_ids']/form//field[@name='model']"
+                position="attributes"
+            >
+                <!-- Model 1 is obsolete and unreadable for most scanners:
+                     the custom QR code always uses the enhanced model. -->
+                <attribute name="invisible">component_type == 'qr_code_custom'</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='component_ids']/form//field[@name='mask_value']"
+                position="after"
+            >
+                <field
+                    name="qr_render_mode"
+                    invisible="component_type != 'qr_code_custom'"
+                />
             </xpath>
             <xpath
                 expr="//field[@name='component_ids']/form//page[.//field[@name='magnification_factor']]"

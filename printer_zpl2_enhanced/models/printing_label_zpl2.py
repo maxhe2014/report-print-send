@@ -1,9 +1,17 @@
 # Copyright (C) 2026 metaodoo.com
 # License OPL-1 (https://www.odoo.com/documentation/17.0/legal/licenses.html).
 
-from odoo import fields, models
+import json
 
-from .zpl2_patch import ZPL2_GENERATION_CONTEXT
+from odoo import _, fields, models
+from odoo.exceptions import UserError
+
+from .qr_matrix import IMAGE_MARKER
+from .zpl2_patch import (
+    BARCODE_QR_CODE_CUSTOM,
+    ZPL2_GENERATION_CONTEXT,
+    qr_data_field_prefix,
+)
 
 
 class PrintingLabelZpl2(models.Model):
@@ -51,9 +59,64 @@ class PrintingLabelZpl2(models.Model):
     )
 
     def _get_component_data(self, record, component, eval_args):
-        """Expose ``env`` to the label data expressions."""
+        """Expose ``env`` to the label data expressions and prepare QR data."""
         eval_args = dict(eval_args, env=record.env)
-        return super()._get_component_data(record, component, eval_args)
+        data = super()._get_component_data(record, component, eval_args)
+        if (
+            component.component_type != BARCODE_QR_CODE_CUSTOM
+            or not isinstance(data, str)
+            or data == "component_not_show"
+        ):
+            return data
+        if component.qr_render_mode == "image":
+            # The matrix is built here, so that the version, the error
+            # correction level and the mask pattern are the requested ones.
+            return IMAGE_MARKER + json.dumps(
+                {
+                    "data": data,
+                    "error_level": component.error_correction or "L",
+                    "mask": component.mask_value,
+                    "module_size": component.magnification_factor or 7,
+                }
+            )
+        # Printer side encoding: only the documented error correction / data
+        # input switches are allowed, anything else ends up in the data.
+        return qr_data_field_prefix(component.error_correction) + data
+
+    def _get_qr_component_data(self, record, component):
+        """Return the business data of a QR component, without ZPL switches."""
+        for line_component, data, _x, _y in self._get_to_data_to_print(record):
+            if line_component != component or not isinstance(data, str):
+                continue
+            if data.startswith(IMAGE_MARKER):
+                return json.loads(data[len(IMAGE_MARKER) :]).get("data", "")
+            prefix = qr_data_field_prefix(component.error_correction)
+            if data.startswith(prefix):
+                return data[len(prefix) :]
+            return data
+        return ""
+
+    def action_qr_debug(self):
+        """Open the QR verification wizard on the label's QR component."""
+        self.ensure_one()
+        component = self.component_ids.filtered(
+            lambda component: component.component_type == BARCODE_QR_CODE_CUSTOM
+        )[:1]
+        if not component:
+            raise UserError(
+                _("This label has no 'QR Code (Custom)' component to verify.")
+            )
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _("QR Code Verification"),
+            'res_model': 'wizard.qr.debug',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {
+                'default_label_id': self.id,
+                'default_component_id': component.id,
+            },
+        }
 
     def _generate_zpl2_components_data(self, label_data, record, *args, **kwargs):
         """Flag the generation context read by the component overrides."""

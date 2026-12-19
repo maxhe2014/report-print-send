@@ -70,6 +70,19 @@ class PrintingLabelZpl2Component(models.Model):
         default=True,
         help="Add additional information to Data Matrix.",
     )
+    qr_render_mode = fields.Selection(
+        selection=[
+            ("image", "Rasterized (^GF)"),
+            ("native", "Printer (^BQ)"),
+        ],
+        string="QR Render Mode",
+        default="image",
+        help="'Rasterized' builds the QR code here and sends it as dots, so "
+        "the version, the error correction level and the mask pattern are "
+        "exactly the requested ones. 'Printer' hands the data over to the "
+        "printer encoder, which ignores the mask pattern and picks the "
+        "version itself.",
+    )
 
     def __getitem__(self, key):
         """Expose computed values through the keys read by the generator.
@@ -90,6 +103,13 @@ class PrintingLabelZpl2Component(models.Model):
             return value
         if key == zpl2.ARG_FONT and value == FONT_CUSTOM and self.custom_font_name:
             return f"{FONT_CUSTOM}{self.custom_font_name}"
+        if (
+            self.component_type == BARCODE_QR_CODE_CUSTOM
+            and key == zpl2.ARG_MODEL
+        ):
+            # Model 1 is obsolete: keep the enhanced model whatever the stored
+            # value is, the option is not exposed for the custom QR code.
+            return str(zpl2.MODEL_ENHANCED)
         if self.component_type == BARCODE_DATA_MATRIX:
             if key == zpl2.ARG_SECURITY_LEVEL:
                 return self.quality or value

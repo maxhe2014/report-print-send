@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 03:12+0000\n"
-"PO-Revision-Date: 2026-11-26 03:12+0000\n"
+"POT-Creation-Date: 2026-12-18 11:53+0000\n"
+"PO-Revision-Date: 2026-12-18 11:53+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -71,8 +71,25 @@ msgid ""
 msgstr ""
 
 #. module: printer_zpl2_enhanced
+#: model_terms:ir.ui.view,arch_db:printer_zpl2_enhanced.view_printing_label_zpl2_form_enhanced
+msgid ""
+"Check the encoded data, the version, the error correction level and the mask"
+" of the QR code."
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#: model_terms:ir.ui.view,arch_db:printer_zpl2_enhanced.view_wizard_qr_debug_form
+msgid "Close"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
 #: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_printing_label_zpl2_component__columns
 msgid "Columns"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_wizard_qr_debug__component_id
+msgid "Component"
 msgstr ""
 
 #. module: printer_zpl2_enhanced
@@ -96,11 +113,13 @@ msgstr ""
 
 #. module: printer_zpl2_enhanced
 #: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_printing_label_zpl2_user_action__create_uid
+#: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_wizard_qr_debug__create_uid
 msgid "Created by"
 msgstr ""
 
 #. module: printer_zpl2_enhanced
 #: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_printing_label_zpl2_user_action__create_date
+#: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_wizard_qr_debug__create_date
 msgid "Created on"
 msgstr ""
 
@@ -112,6 +131,11 @@ msgstr ""
 #. module: printer_zpl2_enhanced
 #: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_printing_label_zpl2_component__custom_font_name
 msgid "Custom Font Name"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_wizard_qr_debug__data
+msgid "Data"
 msgstr ""
 
 #. module: printer_zpl2_enhanced
@@ -129,6 +153,11 @@ msgstr ""
 msgid ""
 "Data Matrix quality level (0-400). Higher values improve readability but "
 "increase size."
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#: model:ir.model.fields,help:printer_zpl2_enhanced.field_wizard_qr_debug__data
+msgid "Data really encoded in the QR code, without the ZPL switches."
 msgstr ""
 
 #. module: printer_zpl2_enhanced
@@ -151,12 +180,32 @@ msgstr ""
 
 #. module: printer_zpl2_enhanced
 #: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_printing_label_zpl2_user_action__display_name
+#: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_wizard_qr_debug__display_name
 msgid "Display Name"
 msgstr ""
 
 #. module: printer_zpl2_enhanced
 #: model:ir.model.fields,help:printer_zpl2_enhanced.field_printing_label_zpl2_component__escape_sequence
 msgid "Enable escape sequences in Data Matrix data."
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#. odoo-python
+#: code:addons/printer_zpl2_enhanced/wizard/qr_debug.py:0
+#, python-format
+msgid "Encoded data: %s"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_wizard_qr_debug__error_level
+msgid "Error Correction"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#. odoo-python
+#: code:addons/printer_zpl2_enhanced/wizard/qr_debug.py:0
+#, python-format
+msgid "Error correction: %s"
 msgstr ""
 
 #. module: printer_zpl2_enhanced
@@ -175,6 +224,11 @@ msgstr ""
 #: code:addons/printer_zpl2_enhanced/wizard/wizard_print_record_label.py:0
 #, python-format
 msgid "Exact total labels must be between 1 and 999."
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_wizard_qr_debug__expected_version
+msgid "Expected Version"
 msgstr ""
 
 #. module: printer_zpl2_enhanced
@@ -208,13 +262,30 @@ msgid "Format Type"
 msgstr ""
 
 #. module: printer_zpl2_enhanced
+#: model:ir.model.fields.selection,name:printer_zpl2_enhanced.selection__wizard_qr_debug__error_level__l
+msgid "High Density Level"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#: model:ir.model.fields.selection,name:printer_zpl2_enhanced.selection__wizard_qr_debug__error_level__q
+msgid "High Reliability Level"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
 #: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_printing_label_zpl2_user_action__id
+#: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_wizard_qr_debug__id
 msgid "ID"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_wizard_qr_debug__info
+msgid "Info"
 msgstr ""
 
 #. module: printer_zpl2_enhanced
 #: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_printing_label_zpl2_user_action__label_id
 #: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_wizard_print_record_label__label_id
+#: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_wizard_qr_debug__label_id
 msgid "Label"
 msgstr ""
 
@@ -237,11 +308,13 @@ msgstr ""
 
 #. module: printer_zpl2_enhanced
 #: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_printing_label_zpl2_user_action__write_uid
+#: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_wizard_qr_debug__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: printer_zpl2_enhanced
 #: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_printing_label_zpl2_user_action__write_date
+#: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_wizard_qr_debug__write_date
 msgid "Last Updated on"
 msgstr ""
 
@@ -251,10 +324,54 @@ msgid "Lots/Serial Numbers"
 msgstr ""
 
 #. module: printer_zpl2_enhanced
+#: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_wizard_qr_debug__matrix_image
+#: model_terms:ir.ui.view,arch_db:printer_zpl2_enhanced.view_wizard_qr_debug_form
+msgid "Mask Candidates"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_wizard_qr_debug__mask
+msgid "Mask Value"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#. odoo-python
+#: code:addons/printer_zpl2_enhanced/wizard/qr_debug.py:0
+#, python-format
+msgid "Mask candidates:"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#: model:ir.model.fields,help:printer_zpl2_enhanced.field_wizard_qr_debug__mask
+msgid "Mask pattern sent to the printer with the ^BQ command (0-7)."
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#. odoo-python
+#: code:addons/printer_zpl2_enhanced/wizard/qr_debug.py:0
+#, python-format
+msgid "Mask sent to the printer: %s"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#. odoo-python
+#: code:addons/printer_zpl2_enhanced/wizard/qr_debug.py:0
+#, python-format
+msgid "Matrix digest: %s"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
 #: model:ir.model.fields,help:printer_zpl2_enhanced.field_printing_label_zpl2_component__custom_font_name
 msgid ""
 "Name of the custom font file (e.g., 11519722.TTF). This font must be already"
 " uploaded to the printer."
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#. odoo-python
+#: code:addons/printer_zpl2_enhanced/wizard/qr_debug.py:0
+#, python-format
+msgid "No data to encode."
 msgstr ""
 
 #. module: printer_zpl2_enhanced
@@ -330,6 +447,20 @@ msgid "QR Code (Custom)"
 msgstr ""
 
 #. module: printer_zpl2_enhanced
+#. odoo-python
+#: code:addons/printer_zpl2_enhanced/models/printing_label_zpl2.py:0
+#: model:ir.model,name:printer_zpl2_enhanced.model_wizard_qr_debug
+#: model_terms:ir.ui.view,arch_db:printer_zpl2_enhanced.view_wizard_qr_debug_form
+#, python-format
+msgid "QR Code Verification"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#: model_terms:ir.ui.view,arch_db:printer_zpl2_enhanced.view_printing_label_zpl2_form_enhanced
+msgid "QR Verify"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
 #: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_printing_label_zpl2_component__quality
 msgid "Quality"
 msgstr ""
@@ -337,6 +468,11 @@ msgstr ""
 #. module: printer_zpl2_enhanced
 #: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_wizard_print_record_label__quantity_source
 msgid "Quantity Mode"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#: model_terms:ir.ui.view,arch_db:printer_zpl2_enhanced.view_wizard_qr_debug_form
+msgid "Recompute"
 msgstr ""
 
 #. module: printer_zpl2_enhanced
@@ -352,6 +488,11 @@ msgid ""
 msgstr ""
 
 #. module: printer_zpl2_enhanced
+#: model:ir.model.fields.selection,name:printer_zpl2_enhanced.selection__wizard_qr_debug__error_level__m
+msgid "Standard Level"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
 #: model:ir.model.fields.selection,name:printer_zpl2_enhanced.selection__printing_label_zpl2_component__format_type__2
 msgid "Structured"
 msgstr ""
@@ -361,6 +502,13 @@ msgstr ""
 #: code:addons/printer_zpl2_enhanced/wizard/wizard_print_record_label.py:0
 #, python-format
 msgid "Successfully printed %d label(s)."
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#. odoo-python
+#: code:addons/printer_zpl2_enhanced/models/printing_label_zpl2.py:0
+#, python-format
+msgid "This label has no 'QR Code (Custom)' component to verify."
 msgstr ""
 
 #. module: printer_zpl2_enhanced
@@ -385,6 +533,11 @@ msgid "Type of content, simple text or barcode."
 msgstr ""
 
 #. module: printer_zpl2_enhanced
+#: model:ir.model.fields.selection,name:printer_zpl2_enhanced.selection__wizard_qr_debug__error_level__h
+msgid "Ultra-high Reliability Level"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
 #: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_wizard_print_record_label__use_lot_range
 msgid "Use Lot Range"
 msgstr ""
@@ -399,6 +552,36 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:printer_zpl2_enhanced.view_printing_label_zpl2_form_enhanced
 #: model_terms:ir.ui.view,arch_db:printer_zpl2_enhanced.view_printing_label_zpl2_user_action_tree
 msgid "User Printers"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#: model:ir.model.fields,help:printer_zpl2_enhanced.field_wizard_qr_debug__expected_version
+msgid ""
+"Version to compare with (1-40). Keep 0 to only show the version computed "
+"from the data."
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#. odoo-python
+#: code:addons/printer_zpl2_enhanced/wizard/qr_debug.py:0
+#, python-format
+msgid "Version: %(version)s (%(size)s x %(size)s modules)"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#. odoo-python
+#: code:addons/printer_zpl2_enhanced/wizard/qr_debug.py:0
+#, python-format
+msgid "Warning: the data requires version %(version)s, not %(expected)s."
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#. odoo-python
+#: code:addons/printer_zpl2_enhanced/wizard/qr_debug.py:0
+#, python-format
+msgid ""
+"Warning: the printer chooses the version and the mask itself; they cannot be "
+"forced with ^BQ / ^FD."
 msgstr ""
 
 #. module: printer_zpl2_enhanced
@@ -426,4 +609,43 @@ msgstr ""
 #. module: printer_zpl2_enhanced
 #: model_terms:ir.ui.view,arch_db:printer_zpl2_enhanced.view_product_template_form_zpl2_labels
 msgid "ZPL Labels"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#. odoo-python
+#: code:addons/printer_zpl2_enhanced/wizard/qr_debug.py:0
+#, python-format
+msgid "ZPL: %s"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#: model:ir.model.fields,field_description:printer_zpl2_enhanced.field_printing_label_zpl2_component__qr_render_mode
+msgid "QR Render Mode"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#: model:ir.model.fields.selection,name:printer_zpl2_enhanced.selection__printing_label_zpl2_component__qr_render_mode__image
+msgid "Rasterized (^GF)"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#: model:ir.model.fields.selection,name:printer_zpl2_enhanced.selection__printing_label_zpl2_component__qr_render_mode__native
+msgid "Printer (^BQ)"
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#: model:ir.model.fields,help:printer_zpl2_enhanced.field_printing_label_zpl2_component__qr_render_mode
+msgid ""
+"'Rasterized' builds the QR code here and sends it as dots, so the version, "
+"the error correction level and the mask pattern are exactly the requested "
+"ones. 'Printer' hands the data over to the printer encoder, which ignores "
+"the mask pattern and picks the version itself."
+msgstr ""
+
+#. module: printer_zpl2_enhanced
+#. odoo-python
+#: code:addons/printer_zpl2_enhanced/wizard/qr_debug.py:0
+msgid ""
+"Render mode: rasterized (^GF), the matrix above is exactly what the printer "
+"receives."
 msgstr ""
