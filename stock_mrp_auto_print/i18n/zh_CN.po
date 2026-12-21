@@ -142,6 +142,9 @@ msgstr "新建批次自定义 ZPL 标签"
 msgid "Generated Lot Label Copies"
 msgstr "新建批次标签份数"
 
+msgid "If both PDF Report and Custom PDF Report are set, both reports are printed. If only one of them is set, only that report is printed; if neither is set, the native production order report is used."
+msgstr "「PDF 报表」与「Custom PDF Report」同时设置时两份报告都会打印；只设置其中一项时只打印该项；两项都未设置时使用原生生产订单报表。"
+
 msgid "Lot Label Copies"
 msgstr "批次标签份数"
 
@@ -208,11 +211,14 @@ msgstr "PDF 报表："
 msgid "PDF report to auto-print when delivery_slip_label_to_print is set to PDF. Leave empty to use the native delivery slip report (stock.action_report_delivery)."
 msgstr "当交货条打印格式设为 PDF 时自动打印的 PDF 报表。留空则使用原生交货条报表（stock.action_report_delivery）。"
 
-msgid "PDF report to auto-print when production_order_label_to_print is set to PDF. Leave empty to use the native production order report (mrp.action_report_production_order)."
-msgstr "当生产订单打印格式设为 PDF 时自动打印的 PDF 报表。留空则使用原生生产订单报表（mrp.action_report_production_order）。"
+msgid "PDF report to auto-print when production_order_label_to_print is set to PDF. When a Custom PDF Report is also selected, both reports are printed. When neither is selected, the native production order report (mrp.action_report_production_order) is used."
+msgstr "当生产订单打印格式设为 PDF 时自动打印的 PDF 报表。如果同时选择了「Custom PDF Report」（设计器模板），两份报告都会打印；两者都未选择时使用原生生产订单报表（mrp.action_report_production_order）。"
 
 msgid "PDF report to auto-print when return_slip_label_to_print is set to PDF. Leave empty to use the native return slip report (stock.return_label_report)."
 msgstr "当回执单打印格式设为 PDF 时自动打印的 PDF 报表。留空则使用原生回执单报表（stock.return_label_report）。"
+
+msgid "PDF template designed in the PDF Report Studio. It is printed in addition to the PDF Report above when both are selected; when only this one is selected, only this report is printed. Studio templates are not ir.actions.report records, which is why they cannot be selected in the field above."
+msgstr "在「自定义 PDF 报告」设计器中设计的 PDF 模板。与上方「PDF 报表」同时选择时两份报告都会打印；只选择这一项时只打印该报告。设计器模板不是 ir.actions.report 记录，因此无法在上方字段中选择。"
 
 msgid "Package Custom ZPL Label"
 msgstr "包裹自定义 ZPL 标签"
@@ -435,3 +441,12 @@ msgstr ""
 
 msgid "生产订单 ZPL 标签"
 msgstr ""
+
+msgid "Custom PDF Report"
+msgstr "自定义 PDF 报告"
+
+msgid "Production Order Custom PDF Template"
+msgstr "生产订单自定义 PDF 模板"
+
+msgid "Use the PDF report selected above"
+msgstr "使用上方选择的 PDF 报表"

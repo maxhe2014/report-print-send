@@ -107,8 +107,22 @@ class StockPickingType(models.Model):
         domain="[('model', '=', 'mrp.production')]",
         help=(
             "PDF report to auto-print when production_order_label_to_print "
-            "is set to PDF. Leave empty to use the native production order "
-            "report (mrp.action_report_production_order)."
+            "is set to PDF. When a Custom PDF Report is also selected, both "
+            "reports are printed. When neither is selected, the native "
+            "production order report (mrp.action_report_production_order) "
+            "is used."
+        ),
+    )
+    production_order_studio_report_id = fields.Many2one(
+        comodel_name="pdf.report.studio",
+        string="Production Order Custom PDF Template",
+        domain="[('model_name', '=', 'mrp.production'), ('state', '=', 'published')]",
+        help=(
+            "PDF template designed in the PDF Report Studio. It is printed "
+            "in addition to the PDF Report above when both are selected; "
+            "when only this one is selected, only this report is printed. "
+            "Studio templates are not ir.actions.report records, which is "
+            "why they cannot be selected in the field above."
         ),
     )
     production_order_zpl2_label_id = fields.Many2one(

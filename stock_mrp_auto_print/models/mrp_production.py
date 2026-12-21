@@ -9,6 +9,9 @@ from odoo import _, models
 from odoo.exceptions import UserError
 
 from odoo.addons.web.controllers.utils import clean_action
+from odoo.addons.pdf_report_studio.models.ir_actions_report import (
+    STUDIO_REPORT_CONTEXT_KEY,
+)
 
 _logger = logging.getLogger(__name__)
 
@@ -273,10 +276,50 @@ class MrpProduction(models.Model):
                 report=None, content=zpl_content, doc_format="raw"
             )
 
-        # Native PDF production order report (use the operation type's
-        # selected PDF report when configured; fall back to native).
-        if standard_pdf_productions:
-            productions_by_pdf_report = standard_pdf_productions.grouped(
+        # Studio-designed PDF template (pdf.report.studio) is rendered from its
+        # own layout data instead of the source model's records.
+        studio_pdf_productions = standard_pdf_productions.filtered(
+            lambda p: p.picking_type_id.production_order_studio_report_id
+        )
+        # The same MO can print both the studio template and the selected
+        # ir.actions.report: every configured template is printed once. The
+        # native report is only used when neither template is configured.
+        pdf_report_productions = standard_pdf_productions.filtered(
+            lambda p: p.picking_type_id.production_order_pdf_report_id
+            or not p.picking_type_id.production_order_studio_report_id
+        )
+        for studio in studio_pdf_productions.picking_type_id.production_order_studio_report_id:
+            productions = studio_pdf_productions.filtered(
+                lambda p, studio=studio: (
+                    p.picking_type_id.production_order_studio_report_id == studio
+                )
+            )
+            report = studio.ir_report_id
+            if not report:
+                continue
+            data = studio._prepare_report_data(productions)
+            # Templates configured for server-side printing are sent straight
+            # to the printer; otherwise fall back to the regular client action.
+            printed, error = studio._send_to_printer(report, data)
+            if printed:
+                continue
+            if error:
+                _logger.warning(
+                    "Studio PDF template '%s' could not be sent to the printer: %s",
+                    studio.name,
+                    error,
+                )
+            action = report.with_context(
+                **{STUDIO_REPORT_CONTEXT_KEY: studio.id}
+            ).report_action(studio, data=data, config=False)
+            clean_action(action, self.env)
+            report_actions.append(action)
+
+        # Native PDF production order report: the operation type's selected
+        # report when configured (possibly in addition to a studio template),
+        # native report only when no template at all is configured.
+        if pdf_report_productions:
+            productions_by_pdf_report = pdf_report_productions.grouped(
                 lambda p: p.picking_type_id.production_order_pdf_report_id.id
             )
             default_report = self.env.ref(

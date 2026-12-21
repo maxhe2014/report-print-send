@@ -3,7 +3,7 @@
 
 {
     "name": "Stock/MRP Auto Print",
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.1.2",
     "category": "Printer",
     "summary": "Use custom ZPL II labels for lot/SN and package printing in stock",
     "author": "metaodoo.com",
@@ -15,6 +15,7 @@
         "stock",
         "base_report_to_label_printer",
         "mrp",
+        "pdf_report_studio",
     ],
     "data": [
         "views/product_template_views.xml",

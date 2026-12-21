@@ -174,7 +174,7 @@ printer.print_document(report=None, content=zpl_content, doc_format="raw")
 
 ### 4.7 标签份数按数量放大（产品 + lot 都乘）
 
-`_print_done_zpl2_labels()` 里：
+`_print_done_zpl2_labels()` 里： 
 
 ```python
 count = math.ceil(repair.product_qty) * copies

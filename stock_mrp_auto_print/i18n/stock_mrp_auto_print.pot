@@ -460,8 +460,9 @@ msgstr ""
 #: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__production_order_pdf_report_id
 msgid ""
 "PDF report to auto-print when production_order_label_to_print is set to PDF."
-" Leave empty to use the native production order report "
-"(mrp.action_report_production_order)."
+" When a Custom PDF Report is also selected, both reports are printed. When "
+"neither is selected, the native production order report "
+"(mrp.action_report_production_order) is used."
 msgstr ""
 
 #. module: stock_mrp_auto_print
@@ -894,4 +895,37 @@ msgstr ""
 #. module: stock_mrp_auto_print
 #: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_product_template_form_zpl2
 msgid "生产订单 ZPL 标签"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,field_description:stock_mrp_auto_print.field_stock_picking_type__production_order_studio_report_id
+msgid "Production Order Custom PDF Template"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model:ir.model.fields,help:stock_mrp_auto_print.field_stock_picking_type__production_order_studio_report_id
+msgid ""
+"PDF template designed in the PDF Report Studio. It is printed in addition "
+"to the PDF Report above when both are selected; when only this one is "
+"selected, only this report is printed. Studio templates are not "
+"ir.actions.report records, which is why they cannot be selected in the "
+"field above."
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_inherit_mrp_zpl2
+msgid "Custom PDF Report"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_inherit_mrp_zpl2
+msgid "Use the PDF report selected above"
+msgstr ""
+
+#. module: stock_mrp_auto_print
+#: model_terms:ir.ui.view,arch_db:stock_mrp_auto_print.view_picking_type_form_inherit_mrp_zpl2
+msgid ""
+"If both PDF Report and Custom PDF Report are set, both reports are printed. "
+"If only one of them is set, only that report is printed; if neither is set, "
+"the native production order report is used."
 msgstr ""
